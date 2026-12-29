@@ -203,7 +203,7 @@
       meet = Math.min(1, meet + dt / 2.5); px += (1 - px) * Math.min(1, dt * 6);
       if (meet === 1) {
         state = 'win'; boom = 0;
-        show('Tới nơi rồi! 🎆', 'Giáng sinh an lành nha vợ ♡', 'Chơi lại', 'win');
+        show('Tới nơi rồi! 🎆', 'Giáng sinh bên nhau nhe vợ ♡', 'Chơi lại', 'win');
         couplePhoto.hidden = false; requestAnimationFrame(() => couplePhoto.classList.add('show'));
       }
     }
