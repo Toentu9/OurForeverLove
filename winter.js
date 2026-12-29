@@ -6,46 +6,48 @@ window.Winter = (() => {
 
   /* ✏️ 6 LỜI ƯỚC TRÊN BẦU TRỜI – sửa chữ ở đây (x, y là vị trí ngôi sao, tính theo %) */
   const WISHES = [
-    { x: 12, y: 18, title: 'Điều ước 1', text: 'Viết lời chúc của bạn ở đây ♡', image: '01.jpg' },
-    { x: 30, y: 14, title: 'Điều ước 2', text: 'Viết lời chúc của bạn ở đây ♡', image: '02.jpg' },
-    { x: 50, y: 20, title: 'Điều ước 3', text: 'Viết lời chúc của bạn ở đây ♡', image: '03.jpg' },
-    { x: 70, y: 14, title: 'Điều ước 4', text: 'Viết lời chúc của bạn ở đây ♡', image: '04.jpg' },
-    { x: 88, y: 20, title: 'Điều ước 5', text: 'Viết lời chúc của bạn ở đây ♡', image: '05.jpg' },
-    { x: 20, y: 31, title: 'Điều ước 6', text: 'Viết lời chúc của bạn ở đây ♡', image: '06.jpg' },
-    { x: 40, y: 29, title: 'Điều ước 7', text: 'Viết lời chúc của bạn ở đây ♡', image: '07.jpg' },
-    { x: 60, y: 33, title: 'Điều ước 8', text: 'Viết lời chúc của bạn ở đây ♡', image: '08.jpg' },
-    { x: 80, y: 30, title: 'Điều ước 9', text: 'Viết lời chúc của bạn ở đây ♡', image: '09.jpg' },
-    { x: 10, y: 44, title: 'Điều ước 10', text: 'Viết lời chúc của bạn ở đây ♡', image: '10.jpg' },
-    { x: 30, y: 43, title: 'Điều ước 11', text: 'Viết lời chúc của bạn ở đây ♡', image: '11.jpg' },
-    { x: 50, y: 47, title: 'Điều ước 12', text: 'Viết lời chúc của bạn ở đây ♡', image: '12.jpg' },
-    { x: 70, y: 44, title: 'Điều ước 13', text: 'Viết lời chúc của bạn ở đây ♡', image: '13.jpg' },
-    { x: 90, y: 46, title: 'Điều ước 14', text: 'Viết lời chúc của bạn ở đây ♡', image: '14.jpg' },
-    { x: 18, y: 59, title: 'Điều ước 15', text: 'Viết lời chúc của bạn ở đây ♡', image: '15.jpg' },
-    { x: 38, y: 57, title: 'Điều ước 16', text: 'Viết lời chúc của bạn ở đây ♡', image: '16.jpg' },
-    { x: 58, y: 61, title: 'Điều ước 17', text: 'Viết lời chúc của bạn ở đây ♡', image: '17.jpg' },
-    { x: 78, y: 58, title: 'Điều ước 18', text: 'Viết lời chúc của bạn ở đây ♡', image: '18.jpg' },
-    { x: 10, y: 73, title: 'Điều ước 19', text: 'Viết lời chúc của bạn ở đây ♡', image: '19.jpg' },
-    { x: 30, y: 72, title: 'Điều ước 20', text: 'Viết lời chúc của bạn ở đây ♡', image: '20.jpg' },
-    { x: 50, y: 76, title: 'Điều ước 21', text: 'Viết lời chúc của bạn ở đây ♡', image: '21.jpg' },
-    { x: 70, y: 72, title: 'Điều ước 22', text: 'Viết lời chúc của bạn ở đây ♡', image: '22.jpg' },
-    { x: 90, y: 74, title: 'Điều ước 23', text: 'Viết lời chúc của bạn ở đây ♡', image: '23.jpg' },
-    { x: 20, y: 87, title: 'Điều ước 24', text: 'Viết lời chúc của bạn ở đây ♡', image: '24.jpg' },
-    { x: 40, y: 85, title: 'Điều ước 25', text: 'Viết lời chúc của bạn ở đây ♡', image: '25.jpg' },
-    { x: 60, y: 89, title: 'Điều ước 26', text: 'Viết lời chúc của bạn ở đây ♡', image: '26.jpg' },
-    { x: 80, y: 85, title: 'Điều ước 27', text: 'Viết lời chúc của bạn ở đây ♡', image: '27.jpg' },
-    { x: 12, y: 53, title: 'Điều ước 28', text: 'Viết lời chúc của bạn ở đây ♡', image: '28.jpg' },
-    { x: 48, y: 11, title: 'Điều ước 29', text: 'Viết lời chúc của bạn ở đây ♡', image: '29.jpg' },
-    { x: 88, y: 60, title: 'Điều ước 30', text: 'Viết lời chúc của bạn ở đây ♡', image: '30.jpg' },
-    { x: 32, y: 19, title: 'Điều ước 31', text: 'Viết lời chúc của bạn ở đây ♡', image: '31.jpg' },
-    { x: 68, y: 83, title: 'Điều ước 32', text: 'Viết lời chúc của bạn ở đây ♡', image: '32.jpg' },
-    { x: 52, y: 68, title: 'Điều ước 33', text: 'Viết lời chúc của bạn ở đây ♡', image: '33.jpg' },
+    { x: 16, y: 30, title: 'Ước mơ 1', text: 'Mùa đông nào cũng được nắm tay em đi dạo.', image: '01.jpg' },
+    { x: 38, y: 19, title: 'Ước mơ 2', text: 'Hai đứa cùng nhau đi Đà Lạt, sáng sớm uống cacao nóng.', image: '02.jpg' },
+    { x: 68, y: 25, title: 'Ước mơ 3', text: 'Mỗi lần giận nhau, không ai để người kia đi ngủ khi còn buồn.', image: '03.jpg' },
+    { x: 83, y: 46, title: 'Ước mơ 4', text: 'Cùng cố gắng học và làm, để sau này đều tự hào về nhau.', image: '04.jpg' },
+    { x: 27, y: 54, title: 'Ước mơ 5', text: 'Một ngày được ngắm cực quang thật, cạnh em.', image: '05.jpg' },
   ];
 
   /* ✏️ LỜI NHẮN BAY LÊN TỪ HỘP QUÀ – mỗi ảnh lấy lần lượt một câu */
   const NOTES = [
-    'Giáng sinh an lành nha vợ ♡', 'Lạnh thì qua đây anh ôm', 'Cười lên là anh tan chảy', 'Thương em nhiều hơn hôm qua',
-    'Đi đâu cũng muốn đi cùng em', 'Cảm ơn em đã ở đây', 'Mùa nào cũng là mùa thương em', 'Mãi như vầy nha',
-    'Em là món quà của anh', 'Nhớ em, dù mới gặp',
+    'Viết lời chúc riêng cho ảnh 01 ♡',
+    'Viết lời chúc riêng cho ảnh 02 ♡',
+    'Viết lời chúc riêng cho ảnh 03 ♡',
+    'Viết lời chúc riêng cho ảnh 04 ♡',
+    'Viết lời chúc riêng cho ảnh 05 ♡',
+    'Viết lời chúc riêng cho ảnh 06 ♡',
+    'Viết lời chúc riêng cho ảnh 07 ♡',
+    'Viết lời chúc riêng cho ảnh 08 ♡',
+    'Viết lời chúc riêng cho ảnh 09 ♡',
+    'Viết lời chúc riêng cho ảnh 10 ♡',
+    'Viết lời chúc riêng cho ảnh 11 ♡',
+    'Viết lời chúc riêng cho ảnh 12 ♡',
+    'Viết lời chúc riêng cho ảnh 13 ♡',
+    'Viết lời chúc riêng cho ảnh 14 ♡',
+    'Viết lời chúc riêng cho ảnh 15 ♡',
+    'Viết lời chúc riêng cho ảnh 16 ♡',
+    'Viết lời chúc riêng cho ảnh 17 ♡',
+    'Viết lời chúc riêng cho ảnh 18 ♡',
+    'Viết lời chúc riêng cho ảnh 19 ♡',
+    'Viết lời chúc riêng cho ảnh 20 ♡',
+    'Viết lời chúc riêng cho ảnh 21 ♡',
+    'Viết lời chúc riêng cho ảnh 22 ♡',
+    'Viết lời chúc riêng cho ảnh 23 ♡',
+    'Viết lời chúc riêng cho ảnh 24 ♡',
+    'Viết lời chúc riêng cho ảnh 25 ♡',
+    'Viết lời chúc riêng cho ảnh 26 ♡',
+    'Viết lời chúc riêng cho ảnh 27 ♡',
+    'Viết lời chúc riêng cho ảnh 28 ♡',
+    'Viết lời chúc riêng cho ảnh 29 ♡',
+    'Viết lời chúc riêng cho ảnh 30 ♡',
+    'Viết lời chúc riêng cho ảnh 31 ♡',
+    'Viết lời chúc riêng cho ảnh 32 ♡',
+    'Viết lời chúc riêng cho ảnh 33 ♡',
   ];
   const PHOTO_COUNT = 33;                       // ảnh: images/winter/01.jpg … 33.jpg
 
@@ -279,7 +281,7 @@ window.Winter = (() => {
 
   function launch() {
     if (document.hidden || zoom.classList.contains('show')) return;
-    const i = next++, n = order[i % PHOTO_COUNT], note = NOTES[i % NOTES.length];
+    const i = next++, n = order[i % PHOTO_COUNT], note = NOTES[n - 1];
     const el = document.createElement('button');
     el.type = 'button'; el.className = 'flyer';
     el.innerHTML = `<img src="images/winter/${String(n).padStart(2, '0')}.jpg" alt="Kỷ niệm mùa đông ${n}"><span></span>`;
