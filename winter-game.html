@@ -49,8 +49,8 @@
     const d = Math.min(devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight;
     cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
-    road = Math.min(W * .92, 420); left = (W - road) / 2; laneW = road / 3;
-    u = Math.min(.78, laneW / 130);
+    road = Math.min(W * .78, 340); left = (W - road) / 2; laneW = road / 3;
+    u = Math.min(.62, laneW / 150);
   }
   const laneX = (l) => left + laneW * (l + .5);
 
@@ -68,7 +68,7 @@
 
   /* gốc (0,0) ở giữa hai bàn chân */
   function person(x, y, isBoy, step, pose = "run") {
-    g.save(); g.translate(x, y); g.scale(u * .78, u * (pose === "duck" ? .48 : .78));
+    g.save(); g.translate(x, y); g.scale(u * .72, u * (pose === "duck" ? .34 : .62));
     oval(0, 0, 34, 7, 'rgba(30,70,120,.2)');
     const s = Math.sin(step) * 6;
     line('#34476b', 13, [[-11, -30], [-11, -6 - Math.max(0, s)]]);
@@ -222,7 +222,7 @@
     } else {
       flowers.forEach(f => { g.font = `${30*u}px serif`; g.textAlign='center'; g.fillText('🌸',laneX(f.l),f.y); });
       items.slice().sort((a, b) => a.y - b.y).forEach((o) => {
-        g.save(); g.translate(laneX(o.l), o.y); g.scale(u, u * 1.55);
+        g.save(); g.translate(laneX(o.l), o.y); g.scale(u * .82, u * 1.25);
         oval(0, 0, 32, 6, 'rgba(30,70,120,.18)'); OBSTACLES[o.k]();
         g.restore();
       });
@@ -231,7 +231,7 @@
       if (safe <= 0 || Math.floor(t * 10) % 2 || state !== 'run') {
         const jumping = state === 'run' && jump > 0;
         const jumpProgress = jumping ? 1 - jump / .72 : 0;
-        const jumpLift = jumping ? Math.sin(jumpProgress * Math.PI) * 105 * u : 0;
+        const jumpLift = jumping ? Math.sin(jumpProgress * Math.PI) * 78 * u : 0;
         const pose = state === 'run' && duck > 0 ? 'duck' : 'run';
         person(laneX(px), H * .86 - jumpLift, true, state === 'run' ? t * 14 : 0, pose);
       }
