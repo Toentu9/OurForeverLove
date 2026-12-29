@@ -6,12 +6,39 @@ window.Winter = (() => {
 
   /* ✏️ 6 LỜI ƯỚC TRÊN BẦU TRỜI – sửa chữ ở đây (x, y là vị trí ngôi sao, tính theo %) */
   const WISHES = [
-    { x: 16, y: 30, title: 'Ước mơ 1', text: 'Mùa đông nào cũng được nắm tay em đi dạo.' },
-    { x: 38, y: 19, title: 'Ước mơ 2', text: 'Hai đứa cùng nhau đi Đà Lạt, sáng sớm uống cacao nóng.' },
-    { x: 68, y: 25, title: 'Ước mơ 3', text: 'Mỗi lần giận nhau, không ai để người kia đi ngủ khi còn buồn.' },
-    { x: 83, y: 46, title: 'Ước mơ 4', text: 'Cùng cố gắng học và làm, để sau này đều tự hào về nhau.' },
-    { x: 27, y: 54, title: 'Ước mơ 5', text: 'Một ngày được ngắm cực quang thật, cạnh em.' },
-    { x: 57, y: 63, title: 'Ước mơ 6', text: 'Có một căn nhà nhỏ, lúc nào về cũng thấy ấm.' },
+    { x: 12, y: 18, title: 'Điều ước 1', text: 'Viết lời chúc của bạn ở đây ♡', image: '01.jpg' },
+    { x: 30, y: 14, title: 'Điều ước 2', text: 'Viết lời chúc của bạn ở đây ♡', image: '02.jpg' },
+    { x: 50, y: 20, title: 'Điều ước 3', text: 'Viết lời chúc của bạn ở đây ♡', image: '03.jpg' },
+    { x: 70, y: 14, title: 'Điều ước 4', text: 'Viết lời chúc của bạn ở đây ♡', image: '04.jpg' },
+    { x: 88, y: 20, title: 'Điều ước 5', text: 'Viết lời chúc của bạn ở đây ♡', image: '05.jpg' },
+    { x: 20, y: 31, title: 'Điều ước 6', text: 'Viết lời chúc của bạn ở đây ♡', image: '06.jpg' },
+    { x: 40, y: 29, title: 'Điều ước 7', text: 'Viết lời chúc của bạn ở đây ♡', image: '07.jpg' },
+    { x: 60, y: 33, title: 'Điều ước 8', text: 'Viết lời chúc của bạn ở đây ♡', image: '08.jpg' },
+    { x: 80, y: 30, title: 'Điều ước 9', text: 'Viết lời chúc của bạn ở đây ♡', image: '09.jpg' },
+    { x: 10, y: 44, title: 'Điều ước 10', text: 'Viết lời chúc của bạn ở đây ♡', image: '10.jpg' },
+    { x: 30, y: 43, title: 'Điều ước 11', text: 'Viết lời chúc của bạn ở đây ♡', image: '11.jpg' },
+    { x: 50, y: 47, title: 'Điều ước 12', text: 'Viết lời chúc của bạn ở đây ♡', image: '12.jpg' },
+    { x: 70, y: 44, title: 'Điều ước 13', text: 'Viết lời chúc của bạn ở đây ♡', image: '13.jpg' },
+    { x: 90, y: 46, title: 'Điều ước 14', text: 'Viết lời chúc của bạn ở đây ♡', image: '14.jpg' },
+    { x: 18, y: 59, title: 'Điều ước 15', text: 'Viết lời chúc của bạn ở đây ♡', image: '15.jpg' },
+    { x: 38, y: 57, title: 'Điều ước 16', text: 'Viết lời chúc của bạn ở đây ♡', image: '16.jpg' },
+    { x: 58, y: 61, title: 'Điều ước 17', text: 'Viết lời chúc của bạn ở đây ♡', image: '17.jpg' },
+    { x: 78, y: 58, title: 'Điều ước 18', text: 'Viết lời chúc của bạn ở đây ♡', image: '18.jpg' },
+    { x: 10, y: 73, title: 'Điều ước 19', text: 'Viết lời chúc của bạn ở đây ♡', image: '19.jpg' },
+    { x: 30, y: 72, title: 'Điều ước 20', text: 'Viết lời chúc của bạn ở đây ♡', image: '20.jpg' },
+    { x: 50, y: 76, title: 'Điều ước 21', text: 'Viết lời chúc của bạn ở đây ♡', image: '21.jpg' },
+    { x: 70, y: 72, title: 'Điều ước 22', text: 'Viết lời chúc của bạn ở đây ♡', image: '22.jpg' },
+    { x: 90, y: 74, title: 'Điều ước 23', text: 'Viết lời chúc của bạn ở đây ♡', image: '23.jpg' },
+    { x: 20, y: 87, title: 'Điều ước 24', text: 'Viết lời chúc của bạn ở đây ♡', image: '24.jpg' },
+    { x: 40, y: 85, title: 'Điều ước 25', text: 'Viết lời chúc của bạn ở đây ♡', image: '25.jpg' },
+    { x: 60, y: 89, title: 'Điều ước 26', text: 'Viết lời chúc của bạn ở đây ♡', image: '26.jpg' },
+    { x: 80, y: 85, title: 'Điều ước 27', text: 'Viết lời chúc của bạn ở đây ♡', image: '27.jpg' },
+    { x: 12, y: 53, title: 'Điều ước 28', text: 'Viết lời chúc của bạn ở đây ♡', image: '28.jpg' },
+    { x: 48, y: 11, title: 'Điều ước 29', text: 'Viết lời chúc của bạn ở đây ♡', image: '29.jpg' },
+    { x: 88, y: 60, title: 'Điều ước 30', text: 'Viết lời chúc của bạn ở đây ♡', image: '30.jpg' },
+    { x: 32, y: 19, title: 'Điều ước 31', text: 'Viết lời chúc của bạn ở đây ♡', image: '31.jpg' },
+    { x: 68, y: 83, title: 'Điều ước 32', text: 'Viết lời chúc của bạn ở đây ♡', image: '32.jpg' },
+    { x: 52, y: 68, title: 'Điều ước 33', text: 'Viết lời chúc của bạn ở đây ♡', image: '33.jpg' },
   ];
 
   /* ✏️ LỜI NHẮN BAY LÊN TỪ HỘP QUÀ – mỗi ảnh lấy lần lượt một câu */
@@ -234,6 +261,7 @@ window.Winter = (() => {
     b.addEventListener('click', () => {
       seen.add(i); b.classList.add('seen');
       $('#wishTitle').textContent = w.title; $('#wishText').textContent = w.text;
+      $('#wishImage').src = 'images/winter/' + w.image; $('#wishImage').alt = 'Ảnh cho ' + w.title;
       card.classList.add('show');
       count.textContent = seen.size === WISHES.length ? 'Mình cùng nhau biến từng điều thành thật nha ♡' : `Đã mở ${seen.size}/${WISHES.length} ngôi sao`;
     });
