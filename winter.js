@@ -15,8 +15,8 @@ window.Winter = (() => {
 
   /* ✏️ LỜI NHẮN BAY LÊN TỪ HỘP QUÀ – mỗi ảnh lấy lần lượt một câu */
   const NOTES = [
-    'Viết lời chúc riêng cho ảnh 01 ♡',
-    'Viết lời chúc riêng cho ảnh 02 ♡',
+    'Lạnh quó vợ iu ♡',
+    'Anh chở đi chơi noel nheee ♡',
     'Viết lời chúc riêng cho ảnh 03 ♡',
     'Viết lời chúc riêng cho ảnh 04 ♡',
     'Viết lời chúc riêng cho ảnh 05 ♡',
