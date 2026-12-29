@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chạy đến bên em ❄</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0d2147;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+  .panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(320px,82vw);padding:22px;border-radius:22px;text-align:center;color:#173a63;background:rgba(240,249,255,.95);box-shadow:0 0 40px rgba(120,210,255,.5)}
+  .panel.win{top:auto;bottom:max(16px, env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3}
+  .couple-photo{position:fixed;left:50%;top:39%;transform:translate(-50%,-50%);width:min(76vw,360px);max-height:48vh;object-fit:cover;object-position:center 42%;border:5px solid #fff;border-radius:24px;box-shadow:0 12px 42px #6ab4ed88;z-index:2;opacity:0;scale:.82;transition:opacity .8s ease,scale .8s ease}
+  .couple-photo.show{opacity:1;scale:1}
+  @media(max-height:650px){.couple-photo{top:34%;width:min(66vw,300px);max-height:38vh}.panel.win{padding:14px;width:min(320px,82vw)}}
+
+  .panel[hidden]{display:none}
+
+  h1{margin:0 0 8px;font-size:24px}
+  p{margin:0 0 14px;line-height:1.55}
+  button,a{display:inline-block;margin:4px;padding:11px 22px;border:0;border-radius:999px;background:#2f86d6;color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer;text-decoration:none}
+  a{background:#ff6f9f}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<img class="couple-photo" id="couplePhoto" src="images/couple-ending.jpg" alt="Ảnh hai chúng mình bên bó hoa" hidden>
+<div class="panel" id="panel">
+  <h1 id="title">Chạy đến bên em ❄</h1>
+  <p id="text">Né người tuyết, cây thông và băng nha.<br>Vuốt trái/phải để đổi làn, lên để nhảy, xuống để trượt. Nhặt hoa nhé ♡</p>
+  <button id="go">Bắt đầu</button>
+  <a href="index.html">Về web</a>
+</div>
+<script>
+(() => {
+  'use strict';
+  const cv = document.getElementById('c'), g = cv.getContext('2d');
+  const panel = document.getElementById('panel'), goBtn = document.getElementById('go');
+  const couplePhoto = document.getElementById('couplePhoto');
+  const GOAL = 35;            // ✏️ số giây chạy tới đích
+  const LIVES = 3;            // ✏️ số mạng
+  const rand = (a, b) => a + Math.random() * (b - a);
+  let W = 0, H = 0, road = 0, left = 0, laneW = 0, u = 1;
+  let state = 'ready', time = 0, lane = 1, px = 1, lives = LIVES, safe = 0, wait = 0, meet = 0, boom = 0;
+  let items = [], flowers = [], sparks = [], last = performance.now();
+  let jump = 0, duck = 0, flowersGot = 0;
+  const snow = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), r: rand(1, 3.5), v: rand(.05, .14) }));
+
+  function resize() {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+    road = Math.min(W * .92, 420); left = (W - road) / 2; laneW = road / 3;
+    u = Math.min(.78, laneW / 130);
+  }
+  const laneX = (l) => left + laneW * (l + .5);
+
+  /* ---------- hình vẽ ---------- */
+  function dot(x, y, r, c) { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
+  function oval(x, y, rx, ry, c) { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fill(); }
+  function poly(c, pts) { g.fillStyle = c; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill(); }
+  function line(c, w, pts) { g.strokeStyle = c; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); }
+
+  function bouquet(x, y) {
+    poly('#c39a6b', [[x - 22, y - 8], [x + 22, y - 8], [x + 4, y + 26], [x - 4, y + 26]]);
+    [[-14, -12, '#ff9fbf'], [0, -18, '#ffb8d0'], [14, -12, '#ff9fbf'], [-6, -6, '#fffdf2'], [9, -4, '#bfe0f8']]
+      .forEach(([dx, dy, c]) => { dot(x + dx, y + dy, 8, c); dot(x + dx, y + dy, 2.5, '#ffd45e'); });
+  }
+
+  /* gốc (0,0) ở giữa hai bàn chân */
+  function person(x, y, isBoy, step, pose = "run") {
+    g.save(); g.translate(x, y); g.scale(u * .78, u * (pose === "duck" ? .48 : .78));
+    oval(0, 0, 34, 7, 'rgba(30,70,120,.2)');
+    const s = Math.sin(step) * 6;
+    line('#34476b', 13, [[-11, -30], [-11, -6 - Math.max(0, s)]]);
+    line('#34476b', 13, [[11, -30], [11, -6 - Math.max(0, -s)]]);
+    if (!isBoy) oval(0, -112, 41, 44, '#1f1a1c');
+    g.fillStyle = isBoy ? '#1f73d1' : '#fff';
+    g.beginPath(); g.roundRect(-25, -72, 50, 46, 14); g.fill();
+    if (isBoy) {
+      line('#fff', 3, [[-15, -70], [-3, -58]]); line('#fff', 3, [[15, -70], [3, -58]]);
+    } else {
+      line('#1d2b52', 7, [[-15, -70], [-15, -30]]); line('#1d2b52', 7, [[15, -70], [15, -30]]);
+      g.fillStyle = '#1d2b52'; g.fillRect(-25, -38, 50, 14);
+    }
+    dot(0, -104, 37, '#f8d3b4');
+    g.fillStyle = '#1f1a1c'; g.beginPath();
+    if (isBoy) {
+      g.moveTo(-38, -98);
+      g.bezierCurveTo(-50, -158, 50, -164, 39, -98);
+      [[32, -118], [23, -108], [15, -125], [4, -110], [-4, -128], [-16, -112], [-22, -127], [-32, -110]]
+        .forEach(([a, b]) => g.lineTo(a, b));
+    } else {                                    // rẽ ngôi giữa
+      g.moveTo(-38, -92);
+      g.bezierCurveTo(-48, -158, 48, -158, 38, -92);
+      g.quadraticCurveTo(28, -128, 2, -134);
+      g.quadraticCurveTo(-28, -128, -38, -92);
+    }
+    g.fill();
+    if (!isBoy) { line('#1f1a1c', 2, [[-34, -112], [-39, -74]]); line('#1f1a1c', 2, [[34, -112], [39, -74]]); }
+    dot(-13, -98, 4.5, '#2a2430'); dot(13, -98, 4.5, '#2a2430');
+    dot(-11.5, -100, 1.6, '#fff'); dot(14.5, -100, 1.6, '#fff');
+    oval(-23, -88, 7, 4, 'rgba(255,110,140,.45)'); oval(23, -88, 7, 4, 'rgba(255,110,140,.45)');
+    if (isBoy) line('#c4566f', 3, [[-7, -85], [0, -81], [7, -85]]);
+    else oval(0, -83, 6, 5, '#d9647f');          // môi chu chu
+    bouquet(0, -48);
+    dot(-9, -30, 7, '#f8d3b4'); dot(9, -30, 7, '#f8d3b4');
+    g.restore();
+  }
+
+  const OBSTACLES = [
+    function snowman() {
+      dot(0, -22, 26, '#fff'); dot(0, -58, 18, '#fff');
+      dot(-6, -62, 2.5, '#333'); dot(6, -62, 2.5, '#333');
+      poly('#ff8a3d', [[0, -58], [20, -54], [0, -52]]);
+      line('#e0457b', 7, [[-14, -43], [14, -43], [18, -28]]);
+    },
+    function pine() {
+      g.fillStyle = '#7a5138'; g.fillRect(-6, -14, 12, 14);
+      [[-12, 34], [-32, 28], [-52, 21]].forEach(([y, w]) => {
+        poly('#247a5a', [[-w, y], [w, y], [0, y - 32]]);
+        poly('#fff', [[-9, y - 22], [9, y - 22], [0, y - 32]]);
+      });
+    },
+    function ice() {
+      poly('#8ed6ff', [[-32, 0], [-25, -38], [-8, -22], [2, -58], [15, -26], [28, -42], [33, 0]]);
+      line('#fff', 3, [[2, -50], [-3, -20]]); line('#fff', 3, [[26, -34], [22, -12]]);
+    },
+    function snowball() {
+      dot(0, -30, 30, '#eef7ff'); line('#b9dcf5', 3, [[-18, -38], [-6, -48], [8, -46]]);
+      dot(8, -20, 5, '#cfe6f8'); dot(-12, -18, 3, '#cfe6f8');
+    },
+    function snowDrift() { oval(0, -10, 38, 18, '#d6edff'); oval(-8, -18, 20, 14, '#f5fbff'); },
+    function lowBranch() { line('#76513f', 18, [[-42,-78],[42,-78]]); line('#47795b', 9, [[-24,-78],[-36,-95]]); line('#47795b', 9, [[18,-78],[32,-94]]); },
+
+  ];
+
+  function background(t) {
+    const sky = g.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, state === 'win' ? '#06102b' : '#a9d4f5'); sky.addColorStop(1, state === 'win' ? '#1d3f6e' : '#e8f5ff');
+    g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    if (state === 'win') return;
+    g.fillStyle = '#fafdff'; g.fillRect(left, 0, road, H);
+    g.setLineDash([22, 22]); g.lineDashOffset = -(t * H * .42) % 44;
+    [1, 2].forEach((i) => line('#bcdcf5', 3, [[left + laneW * i, -44], [left + laneW * i, H + 44]]));
+    g.setLineDash([]);
+    line('#8ec5ee', 5, [[left, 0], [left, H]]); line('#8ec5ee', 5, [[left + road, 0], [left + road, H]]);
+  }
+
+  function firework() {
+    const x = rand(.1, .9) * W, y = rand(.1, .42) * H, hue = rand(0, 360);
+    for (let i = 0; i < 48; i++) {
+      const a = i / 48 * Math.PI * 2, v = rand(50, 190);
+      sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1.4, c: `hsl(${hue + rand(-15, 15)},95%,70%)` });
+    }
+  }
+
+  function show(title, text, button, cls) {
+    document.getElementById('title').textContent = title;
+    document.getElementById('text').textContent = text;
+    goBtn.textContent = button; panel.className = 'panel ' + (cls || ''); panel.hidden = false;
+  }
+
+  function start() {
+    state = 'run'; time = 0; lane = px = 1; lives = LIVES; safe = 0; wait = .8; meet = 0;
+    items = []; flowers = []; sparks = []; jump = 0; duck = 0; flowersGot = 0; panel.hidden = true; couplePhoto.hidden = true; couplePhoto.classList.remove('show');
+  }
+  goBtn.addEventListener('click', start);
+
+  function update(dt) {
+    time += dt; safe -= dt; px += (lane - px) * Math.min(1, dt * 14);
+    const speed = H * .42 * (1 + Math.min(time / GOAL, 1) * .35);
+    jump = Math.max(0, jump - dt); duck = Math.max(0, duck - dt);
+    wait -= dt;
+    if (Math.random() < dt * 1.0) flowers.push({ l: Math.floor(Math.random()*3), y: -20 });
+    flowers.forEach(f => { f.y += speed * dt; if (!f.hit && f.l === Math.round(px) && Math.abs(f.y - H*.82) < 45*u) { f.hit=true; flowersGot++; } });
+    flowers = flowers.filter(f => f.y < H+40 && !f.hit);
+    if (wait <= 0 && time < GOAL - 2) {
+      const free = Math.floor(Math.random() * 3);           // luôn chừa ít nhất 1 làn
+      const lanes = [0, 1, 2].filter((l) => l !== free).sort(() => Math.random() - .5);
+      lanes.slice(0, Math.random() < .35 ? 2 : 1).forEach((l) =>
+        items.push({ l, y: -20, k: Math.floor(Math.random() * OBSTACLES.length) }));
+      wait = rand(.85, 1.15);
+    }
+    const py = H * .86;
+    items.forEach((o) => {
+      o.y += speed * dt;
+      if (safe <= 0 && !o.hit && Math.abs(o.l - px) < .55 && Math.abs(o.y - py) < 38 * u && !((o.k===4 && jump>0) || (o.k===5 && duck>0))) {
+        o.hit = true; safe = 1.3; lives--;
+        if (navigator.vibrate) navigator.vibrate(120);
+      }
+    });
+    items = items.filter((o) => o.y < H + 100);
+    if (lives <= 0) { state = 'lose'; show('Ui, té rồi!', 'Em vẫn đang đợi đó, chạy lại nha ♡', 'Chơi lại'); }
+    else if (time >= GOAL) { state = 'meet'; items = []; lane = 1; }
+  }
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const t = now / 1000;
+    if (state === 'run') update(dt);
+    if (state === 'meet') {
+      meet = Math.min(1, meet + dt / 2.5); px += (1 - px) * Math.min(1, dt * 6);
+      if (meet === 1) {
+        state = 'win'; boom = 0;
+        show('Tới nơi rồi! 🎆', 'Giáng sinh an lành nha vợ ♡', 'Chơi lại', 'win');
+        couplePhoto.hidden = false; requestAnimationFrame(() => couplePhoto.classList.add('show'));
+      }
+    }
+    background(state === 'ready' ? 0 : time);
+
+    if (state === 'win') {
+      boom -= dt; if (boom <= 0) { firework(); boom = .45; }
+      sparks = sparks.filter((s) => (s.life -= dt) > 0);
+      sparks.forEach((s) => {
+        s.vy += 60 * dt; s.x += s.vx * dt; s.y += s.vy * dt;
+        g.globalAlpha = Math.min(1, s.life); dot(s.x, s.y, 2.6, s.c);
+      });
+      g.globalAlpha = 1;
+      oval(W / 2, H * .66, W * .7, 34, '#eaf6ff');
+
+    } else {
+      flowers.forEach(f => { g.font = `${30*u}px serif`; g.textAlign='center'; g.fillText('🌸',laneX(f.l),f.y); });
+      items.slice().sort((a, b) => a.y - b.y).forEach((o) => {
+        g.save(); g.translate(laneX(o.l), o.y); g.scale(u, u * 1.55);
+        oval(0, 0, 32, 6, 'rgba(30,70,120,.18)'); OBSTACLES[o.k]();
+        g.restore();
+      });
+      const end = H * .86 - 150 * u;
+      if (state === 'meet') person(laneX(1), -20 + (end + 20) * meet, false, 0);
+      if (safe <= 0 || Math.floor(t * 10) % 2 || state !== 'run') {
+        const jumping = state === 'run' && jump > 0;
+        const jumpProgress = jumping ? 1 - jump / .72 : 0;
+        const jumpLift = jumping ? Math.sin(jumpProgress * Math.PI) * 105 * u : 0;
+        const pose = state === 'run' && duck > 0 ? 'duck' : 'run';
+        person(laneX(px), H * .86 - jumpLift, true, state === 'run' ? t * 14 : 0, pose);
+      }
+    }
+
+    snow.forEach((f) => {
+      f.y = (f.y + f.v * dt) % 1;
+      dot(f.x * W + Math.sin(t + f.r * 9) * 8, f.y * H, f.r, state === 'win' ? '#fff' : 'rgba(120,180,230,.6)');
+    });
+
+    if (state === 'run' || state === 'meet') {          // thanh tiến độ + mạng
+      g.fillStyle = '#fff'; g.beginPath(); g.roundRect(left + 16, 16, road - 32, 10, 5); g.fill();
+      g.fillStyle = '#ff6f9f'; g.beginPath(); g.roundRect(left + 16, 16, Math.max(10, (road - 32) * Math.min(1, time / GOAL)), 10, 5); g.fill();
+      g.textAlign = 'left'; g.font = '22px system-ui'; g.fillStyle = '#e0457b';
+      g.fillText('♥'.repeat(Math.max(0, lives)) + '♡'.repeat(LIVES - Math.max(0, lives)), left + 16, 52);
+      g.textAlign='right'; g.fillStyle='#b8416c'; g.fillText('🌸 '+flowersGot,left+road-16,52);
+    }
+  }
+
+  const move = (d) => { if (state === 'run') lane = Math.max(0, Math.min(2, lane + d)); };
+  addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft' || e.key === 'a') move(-1);
+    if (e.key === 'ArrowRight' || e.key === 'd') move(1);
+  });
+  let downPoint = null;
+  cv.addEventListener('pointerdown', e => { downPoint={x:e.clientX,y:e.clientY}; });
+  cv.addEventListener('pointerup', e => {
+    if (!downPoint) return;
+    const dx=e.clientX-downPoint.x, dy=e.clientY-downPoint.y; downPoint=null;
+    if (Math.abs(dy)>28 && Math.abs(dy)>Math.abs(dx)) {
+      if (state==='run') { if(dy<0){jump=.72;duck=0;} else {duck=.72;jump=0;} }
+    } else if (Math.abs(dx)>22) move(Math.sign(dx));
+  });
+  addEventListener('resize', resize);
+  resize(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

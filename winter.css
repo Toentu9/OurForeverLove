@@ -1,0 +1,89 @@
+/* ===================== PHẦN MÙA ĐÔNG ===================== */
+#scene-winter, #scene-aurora, #scene-gift { overflow: hidden; }
+#scene-winter, #scene-gift { background: linear-gradient(180deg, #e3f2ff 0%, #f8fcff 55%, #f6eefb 100%); }
+#scene-aurora { background: linear-gradient(180deg, #06102b 0%, #0d2147 60%, #17355c 100%); }
+.wcanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.wtitle {
+  z-index: 4;
+  position: absolute; left: 0; right: 0; top: 6vh; margin: 0; padding: 0 14px;
+  text-align: center; font-family: "Dancing Script", "Segoe Script", cursive; font-weight: 700;
+  font-size: clamp(36px, 6vw, 72px); line-height: 1.15; color: #1f5f9e; text-shadow: 0 3px 18px #fff;
+  pointer-events: none;
+}
+#scene-aurora .wtitle { color: #e8f6ff; text-shadow: 0 0 18px rgba(120, 220, 255, .7); }
+
+/* ngôi sao ước */
+.wstar {
+  position: absolute; transform: translate(-50%, -50%); width: 56px; height: 56px;
+  border: 0; background: none; cursor: pointer; color: #fff6c8; font-size: 34px;
+  text-shadow: 0 0 10px #ffe58a, 0 0 26px #ffd35c; animation: twinkle 2.4s ease-in-out infinite;
+}
+.wstar.seen { color: #bfe8ff; text-shadow: 0 0 10px #7fd0ff, 0 0 26px #5ab8ff; }
+.wstar:focus-visible { outline: 2px solid #bfe8ff; border-radius: 50%; }
+@keyframes twinkle { 0%, 100% { scale: 1; } 50% { scale: 1.35; } }
+.wishcard {
+  position: absolute; left: 50%; top: 50%; width: min(360px, 86vw); padding: 22px 24px;
+  border-radius: 22px; text-align: center; cursor: pointer; color: #173a63;
+  background: rgba(240, 249, 255, .94); box-shadow: 0 0 40px rgba(120, 210, 255, .55);
+  transform: translate(-50%, -50%) scale(.85); opacity: 0; visibility: hidden; transition: .35s ease; z-index: 3;
+}
+.wishcard.show { transform: translate(-50%, -50%); opacity: 1; visibility: visible; }
+.wishcard b { font-family: "Dancing Script", cursive; font-size: 28px; }
+.wishcard p { margin: 10px 0 8px; line-height: 1.6; }
+.wishcard small { opacity: .6; }
+.wcount { position: absolute; left: 0; right: 0; bottom: 17vh; margin: 0; padding: 0 16px; text-align: center; color: #d8efff; text-shadow: 0 1px 6px #06102b; pointer-events: none; }
+
+/* hộp quà */
+.giftbox {
+  position: absolute; left: 50%; bottom: 17vh; width: clamp(140px, 26vh, 220px); transform: translateX(-50%);
+  border: 0; padding: 0; background: none; cursor: pointer; z-index: 3;
+}
+.giftbox svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 16px 18px rgba(40, 90, 150, .28)); animation: shake 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes shake { 0%, 60%, 100% { transform: rotate(0); } 66%, 78% { transform: rotate(-4deg); } 72%, 84% { transform: rotate(4deg); } }
+.giftbox .lid { transition: transform .7s cubic-bezier(.34, 1.56, .64, 1); }
+#scene-gift.open .lid { transform: translate(-62px, -40px) rotate(-28deg); }
+#scene-gift.open .giftbox svg { animation: none; }
+.ghint { position: absolute; left: 0; right: 0; bottom: 11vh; margin: 0; text-align: center; color: #3f6f9f; letter-spacing: .08em; }
+#scene-gift.open .ghint { opacity: 0; }
+
+#flyers { position: absolute; inset: 17vh 0 0 0; -webkit-mask-image: linear-gradient(transparent, #000 18%); mask-image: linear-gradient(transparent, #000 18%); overflow: hidden; pointer-events: none; z-index: 2; }
+.flyer {
+  position: absolute; left: 50%; bottom: 17vh; width: clamp(108px, 22vh, 180px); padding: 6px 6px 8px;
+  border: 0; border-radius: 12px; background: #fff; box-shadow: 0 12px 26px rgba(40, 90, 150, .28);
+  cursor: pointer; pointer-events: auto; opacity: 0;
+}
+.flyer img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; }
+.flyer span { display: block; margin-top: 6px; font: 700 clamp(14px, 2.2vh, 17px)/1.25 "Dancing Script", cursive; color: #1f5f9e; }
+.zoom {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: rgba(10, 30, 60, .8); opacity: 0; visibility: hidden; transition: .3s; z-index: 7; cursor: pointer;
+}
+.zoom.show { opacity: 1; visibility: visible; }
+.zoom img { max-width: 90vw; max-height: 72vh; border-radius: 14px; border: 6px solid #fff; }
+.zoom p { margin: 0; padding: 0 16px; text-align: center; color: #fff; font: 700 28px "Dancing Script", cursive; }
+.greplay {
+  position: absolute; right: 14px; bottom: 14px; z-index: 4; padding: 9px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid #a9d2f2; background: rgba(255, 255, 255, .85); color: #1f5f9e; font: inherit; font-size: 13px;
+}
+@media (prefers-reduced-motion: reduce) { .wstar, .giftbox svg { animation: none; } }
+
+#scene-choose { display:grid; place-items:center; padding:20px; }
+.choose-content { width:min(700px,100%); text-align:center; }
+.choose-kicker { color:var(--rose); letter-spacing:.18em; }
+.choose-content h1 { font-family:"Dancing Script",cursive; color:var(--rose); font-size:clamp(38px,9vw,68px); margin:0 0 24px; }
+.choose-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.choose-options button { display:grid; justify-items:center; gap:8px; padding:22px 10px; border:1px solid #fff; border-radius:24px; background:#ffffffb5; box-shadow:0 10px 28px #bd71992b; }
+.choose-options button:nth-child(2) { color:#245f98; background:#e8f5ffdc; }
+.choose-options button:nth-child(3) { color:#a13f6a; background:#fff0f6dc; }
+.choose-options span { font-size:42px; line-height:1.2; }
+.choose-options strong { font-size:clamp(16px,3.4vw,22px); }
+.choose-options small { font-size:13px; }
+#chooseHome { position:fixed; top:max(12px,env(safe-area-inset-top)); left:12px; z-index:20; width:44px; height:44px; border-radius:50%; background:#ffffffd9; color:#426786; font-size:26px; box-shadow:0 3px 12px #42678630; }
+#chooseHome[hidden] { display:none; }
+.game-scene iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+@media(max-width:620px) {
+ .choose-options { grid-template-columns:1fr; gap:12px; max-width:420px; margin:auto; }
+ .choose-options button { padding:14px 10px; gap:4px; }
+ .choose-options span { font-size:34px; }
+}
