@@ -1362,7 +1362,7 @@
   let busy = false;
 
   const hooks = {
-    choose: { enter() { fx.setMode('welcome'); }, leave() {} },
+    choose: { enter() { fx.setMode('off'); }, leave() {} },
     welcome: {
       enter() { fx.setMode('welcome'); bigHeart.classList.remove('is-popped'); },
       leave() {},
@@ -1399,7 +1399,10 @@
       enter() { fx.setMode('off'); window.Winter.gift.enter(); },
       leave() { window.Winter.gift.leave(); },
     },
-    game: { enter() { fx.setMode('off'); }, leave() {} },
+    game: {
+      enter() { fx.setMode('off'); const f = $('iframe', scenes.game); f.src = f.dataset.src; },
+      leave() { $('iframe', scenes.game).removeAttribute('src'); },
+    },
   };
 
   function go(name) {
@@ -1451,5 +1454,6 @@
 
   /* khởi động */
   scenes.choose.classList.add('play');
+  fx.setMode('off');                         // trang đầu dùng tuyết + cánh hoa riêng (tet.js)
   window.addEventListener('load', () => document.body.classList.add('ready'));
 })();
