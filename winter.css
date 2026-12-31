@@ -14,6 +14,8 @@
 #scene-aurora .wtitle { color: #e8f6ff; text-shadow: 0 0 18px rgba(120, 220, 255, .7); }
 
 /* ngôi sao ước */
+#wishStars { position:absolute; inset:0; z-index:6; pointer-events:none; }
+.wstar { pointer-events:auto; touch-action:manipulation; }
 .wstar {
   position: absolute; transform: translate(-50%, -50%); width: 56px; height: 56px;
   border: 0; background: none; cursor: pointer; color: #fff6c8; font-size: 34px;
@@ -26,7 +28,7 @@
   position: absolute; left: 50%; top: 50%; width: min(360px, 86vw); padding: 22px 24px;
   border-radius: 22px; text-align: center; cursor: pointer; color: #173a63;
   background: rgba(240, 249, 255, .94); box-shadow: 0 0 40px rgba(120, 210, 255, .55);
-  transform: translate(-50%, -50%) scale(.85); opacity: 0; visibility: hidden; transition: .35s ease; z-index: 3;
+  transform: translate(-50%, -50%) scale(.85); opacity: 0; visibility: hidden; transition: .35s ease; z-index: 8;
 }
 .wishcard.show { transform: translate(-50%, -50%); opacity: 1; visibility: visible; }
 .wishcard b { font-family: "Dancing Script", cursive; font-size: 28px; }
@@ -87,3 +89,10 @@
  .choose-options button { padding:14px 10px; gap:4px; }
  .choose-options span { font-size:34px; }
 }
+
+.wishcard img { display:block; width:100%; max-height:32vh; object-fit:cover; border-radius:14px; margin:0 auto 12px; }
+
+#wishStars { position:absolute; inset:0; z-index:6; pointer-events:none; }
+#wishStars .wstar { pointer-events:auto; touch-action:manipulation; }
+#scene-aurora .wishcard { z-index:8; }
+.wishcard img { display:block; width:100%; max-height:32vh; object-fit:cover; border-radius:14px; margin:0 auto 12px; }
