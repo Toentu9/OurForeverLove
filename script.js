@@ -1385,6 +1385,7 @@
     tree:    $('#scene-tree'),
     letter:  $('#scene-letter'),
     final:   $('#scene-final'),
+    music:   $('#scene-music'),
     winter:  $('#scene-winter'),
     aurora:  $('#scene-aurora'),
     gift:    $('#scene-gift'),
@@ -1420,6 +1421,7 @@
       enter() { fx.setMode('off'); finale.start(); },
       leave() { finale.stop(); },
     },
+    music: { enter() { fx.setMode('calm'); }, leave() { $('#loveVideo').pause(); } },
     winter: {
       enter() { fx.setMode('off'); window.Winter.winter.enter(); },
       leave() { window.Winter.winter.leave(); },
@@ -1482,6 +1484,7 @@
     });
   });
 
+  $('#musicBtn').addEventListener('click', () => { const v=$('#loveVideo'); v.currentTime=0; v.play().catch(()=>{}); go('music'); });
   $('#giftReplay').addEventListener('click', () => go('welcome'));
 
   /* khởi động */
