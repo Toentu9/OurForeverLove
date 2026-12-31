@@ -39,6 +39,14 @@
         <path
           d="M50 88C50 88 4 56 4 28C4 13 15 3 28 3C38 3 46 8 50 17C54 8 62 3 72 3C85 3 96 13 96 28C96 56 50 88 50 88Z" />
       </symbol>
+      <symbol id="snowflake" viewBox="-50 -50 100 100" overflow="visible">
+        <path d="M0 0V-41M0-28L-10-38M0-28L10-38M0-15L-8-23M0-15L8-23" />
+        <path d="M0 0V-41M0-28L-10-38M0-28L10-38M0-15L-8-23M0-15L8-23" transform="rotate(60)" />
+        <path d="M0 0V-41M0-28L-10-38M0-28L10-38M0-15L-8-23M0-15L8-23" transform="rotate(120)" />
+        <path d="M0 0V-41M0-28L-10-38M0-28L10-38M0-15L-8-23M0-15L8-23" transform="rotate(180)" />
+        <path d="M0 0V-41M0-28L-10-38M0-28L10-38M0-15L-8-23M0-15L8-23" transform="rotate(240)" />
+        <path d="M0 0V-41M0-28L-10-38M0-28L10-38M0-15L-8-23M0-15L8-23" transform="rotate(300)" />
+      </symbol>
     </defs>
   </svg>
 
@@ -520,8 +528,12 @@
     <section class="scene" id="scene-winter" data-scene="winter" aria-hidden="true">
       <canvas class="wcanvas" id="iceCanvas" aria-label="Trái tim tinh thể băng đang xoay"></canvas>
       <h2 class="wtitle">Chúng ta vào mùa đông.</h2>
-      <button class="nav-heart" type="button" data-next="aurora" aria-label="Ngắm cực quang">
-        <svg viewBox="0 0 100 90" aria-hidden="true"><use href="#heart" fill="url(#gIce)" /></svg>
+      <button class="nav-heart nav-snow" type="button" data-next="aurora" aria-label="Ngắm cực quang">
+        <svg viewBox="-50 -50 100 100" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <use href="#snowflake" x="-50" y="-50" width="100" height="100" stroke="#2f86d6" stroke-width="12" />
+          <use href="#snowflake" x="-50" y="-50" width="100" height="100" stroke="#fff" stroke-width="5.5" />
+          <circle r="8" fill="#fff" stroke="#2f86d6" stroke-width="3" />
+        </svg>
       </button>
     </section>
 
@@ -532,8 +544,12 @@
       <div id="wishStars"></div>
       <p class="wcount" id="wishCount" aria-live="polite">Chạm vào từng ngôi sao ✦</p>
       <div class="wishcard" id="wishCard" aria-live="polite"><img id="wishImage" alt="Ảnh kỷ niệm"><b id="wishTitle"></b><p id="wishText"></p><small>chạm để đóng</small></div>
-      <button class="nav-heart" type="button" data-next="gift" aria-label="Mở quà Giáng sinh">
-        <svg viewBox="0 0 100 90" aria-hidden="true"><use href="#heart" fill="url(#gIce)" /></svg>
+      <button class="nav-heart nav-snow" type="button" data-next="gift" aria-label="Mở quà Giáng sinh">
+        <svg viewBox="-50 -50 100 100" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <use href="#snowflake" x="-50" y="-50" width="100" height="100" stroke="#2f86d6" stroke-width="12" />
+          <use href="#snowflake" x="-50" y="-50" width="100" height="100" stroke="#fff" stroke-width="5.5" />
+          <circle r="8" fill="#fff" stroke="#2f86d6" stroke-width="3" />
+        </svg>
       </button>
     </section>
 
@@ -544,13 +560,13 @@
       <div id="flyers"></div>
       <button class="giftbox" id="giftBox" type="button" aria-label="Mở hộp quà">
         <svg viewBox="0 0 200 180" aria-hidden="true">
-          <rect x="28" y="78" width="144" height="100" rx="12" fill="#3f86c9" />
-          <rect x="88" y="78" width="24" height="100" fill="#f4fbff" />
+          <rect x="28" y="78" width="144" height="100" rx="12" fill="#c8203c" />
+          <rect x="88" y="78" width="24" height="100" fill="#ffd45e" />
           <g class="lid">
-            <rect x="18" y="54" width="164" height="34" rx="10" fill="#5aa6e3" />
-            <rect x="86" y="54" width="28" height="34" fill="#f4fbff" />
-            <path d="M100 54C66 6 36 34 64 50Z M100 54C134 6 164 34 136 50Z" fill="#f4fbff" stroke="#bfe0f8" stroke-width="3" />
-            <circle cx="100" cy="52" r="10" fill="#ff8fb4" />
+            <rect x="18" y="54" width="164" height="34" rx="10" fill="#e0384f" />
+            <rect x="86" y="54" width="28" height="34" fill="#ffd45e" />
+            <path d="M100 54C66 6 36 34 64 50Z M100 54C134 6 164 34 136 50Z" fill="#ffd45e" stroke="#f0a92a" stroke-width="3" />
+            <circle cx="100" cy="52" r="10" fill="#fff0b8" />
           </g>
         </svg>
       </button>
