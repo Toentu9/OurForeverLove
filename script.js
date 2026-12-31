@@ -998,7 +998,10 @@
        Không gian thiết kế: gốc cây (0,0) nằm trên mặt đất, y âm = đi lên */
     const MAX_DEPTH = 7;                              // số tầng chia cành
     const SPREAD = [28, 28, 25, 21, 18, 15, 12];      // góc xoè (độ) ở từng tầng → cành ngoài cùng rủ xuống
-    const TRUNK_LEN = 390, TRUNK_W0 = 74, TRUNK_W1 = 48;   // thân cây (tăng TRUNK_W0/W1 để thân to hơn)
+    const TRUNK_W0 = 430, TRUNK_W1 = 168;             // bề ngang gốc / ngọn thân (tăng để thân to hơn)
+    const TRUNK_TALL = 900, TRUNK_WIDE = 700;         // chiều cao thân: màn hình dọc / ngang
+    const LIMB_LEN = 390, LIMB_W = 150;               // độ dài + bề ngang gốc của hai cành lớn
+    let TRUNK_LEN = TRUNK_WIDE;
     const SPEED = 560;                                // tốc độ cành mọc (đơn vị/giây)
     const T_START = 0.35;                             // chờ một chút rồi cây mới mọc
     const TRUNK_DARK = '#b07650', TRUNK_LIGHT = '#d29c74';
@@ -1073,8 +1076,8 @@
       const sp = SPREAD[depth];
       [-1, 1].forEach((side) => {
         const ang = parent.ang + side * sp * (0.85 + rng() * 0.3) + (rng() - 0.5) * 5;
-        const len = parent.len * (0.76 + rng() * 0.06);
-        const w0 = parent.w1, w1 = Math.max(1.8, w0 * 0.7);
+        const len = (depth ? parent.len : LIMB_LEN) * (0.76 + rng() * 0.06);
+        const w0 = depth ? parent.w1 : LIMB_W, w1 = Math.max(1.8, w0 * 0.7);
         fork(addSeg(parent.p1, ang, len, w0, w1, parent, depth + 1, 0.07), depth + 1);
       });
     }
@@ -1110,7 +1113,8 @@
     function buildTree() {
       rng = mulberry32(1119);                          // seed cố định → cây luôn đẹp như nhau (1119 = 19/11 ♡)
       segs = []; tips = [];
-      const trunk = addSeg({ x: 0, y: 0 }, 0, TRUNK_LEN, TRUNK_W0, TRUNK_W1, null, 0, 0.015);
+      TRUNK_LEN = scene.clientHeight > scene.clientWidth * 1.05 ? TRUNK_TALL : TRUNK_WIDE;
+      const trunk = addSeg({ x: 0, y: 0 }, 0, TRUNK_LEN, TRUNK_W0, TRUNK_W1, null, 0, 0);
       fork(trunk, 0);
       growEnd = segs.reduce((m, g) => Math.max(m, g.t1), 0);
       buildBlossoms();
@@ -1134,7 +1138,7 @@
       s = Math.min((groundPx - topLimit) / bounds.h, (W * 0.96) / bounds.w);
       ox = W / 2; oy = groundPx;
       treeHpx = bounds.h * s; treeWpx = bounds.w * s;
-      coupleH = clamp(treeHpx * 0.27, 90, 220);
+      coupleH = clamp(treeHpx * 0.31, 128, 250);
       scene.style.setProperty('--ground', groundPx + 'px');
       scene.style.setProperty('--coupleH', coupleH + 'px');
       title.style.top = clamp(groundPx - treeHpx - tH - H * 0.02, H * 0.03, H) + 'px';
@@ -1152,6 +1156,34 @@
         g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
       }
     }
+    /* --- thân cây to: gốc loe ra thành rễ, có vân vỏ --- */
+    function drawTrunk(g, p) {
+      const L = TRUNK_LEN, b = TRUNK_W0 / 2, a = TRUNK_W1 / 2;
+      g.save();
+      g.beginPath(); g.rect(-600, -L * p - a, 1200, L * p + a + 1); g.clip();     // mọc dần từ gốc lên
+      g.beginPath();
+      g.moveTo(-b * 2, 2);
+      g.bezierCurveTo(-b * 1.15, -14, -b * 0.92, -L * 0.1, -b * 0.76, -L * 0.3);
+      g.bezierCurveTo(-a * 1.02, -L * 0.55, -a * 0.94, -L * 0.78, -a, -L);
+      g.quadraticCurveTo(0, -L - a * 0.7, a, -L);
+      g.bezierCurveTo(a * 0.94, -L * 0.78, a * 1.02, -L * 0.55, b * 0.76, -L * 0.3);
+      g.bezierCurveTo(b * 0.92, -L * 0.1, b * 1.15, -14, b * 2, 2);
+      g.quadraticCurveTo(b * 1.1, -10, b * 0.7, 2);
+      g.quadraticCurveTo(0, -26, -b * 0.7, 2);
+      g.quadraticCurveTo(-b * 1.1, -10, -b * 2, 2);
+      g.closePath();
+      const gr = g.createLinearGradient(-b, 0, b, 0);
+      gr.addColorStop(0, '#96603f'); gr.addColorStop(0.45, TRUNK_LIGHT); gr.addColorStop(1, TRUNK_DARK);
+      g.fillStyle = gr; g.fill();
+
+      g.lineCap = 'round'; g.strokeStyle = 'rgba(110,62,40,.55)'; g.lineWidth = 9;      // vân vỏ cây
+      [[-0.55, 0.06, 0.3], [-0.2, 0.34, 0.62], [0.42, 0.12, 0.46], [0.16, 0.5, 0.7], [-0.36, 0.72, 0.9], [0.3, 0.8, 0.95]].forEach(([x, y0, y1]) => {
+        g.beginPath(); g.moveTo(x * a * 1.4, -L * y0);
+        g.quadraticCurveTo(x * a * 1.9, -L * (y0 + y1) / 2, x * a * 1.1, -L * y1); g.stroke();
+      });
+      g.restore();
+    }
+
     function drawBranches(g, t) {
       g.save();
       g.beginPath(); g.rect(-4000, -6000, 8000, 6001); g.clip();      // không cho gốc cây lòi xuống dưới mặt đất
@@ -1159,10 +1191,11 @@
       for (let pass = 0; pass < 2; pass++) {
         g.strokeStyle = pass ? TRUNK_LIGHT : TRUNK_DARK;
         for (const sg of segs) {
-          if (t <= sg.t0) continue;
+          if (!sg.depth || t <= sg.t0) continue;
           strokeSeg(g, sg, clamp((t - sg.t0) / (sg.t1 - sg.t0), 0, 1), pass ? 0.42 : 1);
         }
       }
+      drawTrunk(g, clamp(t / segs[0].t1, 0, 1));
       g.restore();
     }
     function drawFoliage(g, t) {
@@ -1449,7 +1482,6 @@
     });
   });
 
-  $('#replayBtn').addEventListener('click', () => go('winter'));
   $('#giftReplay').addEventListener('click', () => go('welcome'));
 
   /* khởi động */
