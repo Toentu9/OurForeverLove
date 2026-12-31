@@ -1,7 +1,7 @@
 /* =========================================================
-   TRANG ĐẦU – TẾT + GIÁNG SINH
+   TRANG ĐẦU – TẾT + GIÁNG SINH + NĂM MỚI 2027
    cành đào + mai, đèn dây, cây thông, chậu quất, tuyết rơi,
-   tuyết đọng dưới đất (vuốt để dọn)
+   tuyết đọng dưới đất (vuốt để dọn), pháo hoa, đôi chibi
    ========================================================= */
 (() => {
   'use strict';
@@ -89,11 +89,9 @@
 
   const cv = document.createElement('canvas');
   cv.className = 'tet-snow'; cv.setAttribute('aria-hidden', 'true');
-  const hint = document.createElement('p');
-  hint.className = 'sweep-hint'; hint.innerHTML = '<span>👆</span>Vuốt ngang để dọn tuyết';
   const probe = document.createElement('i');       // đo vùng an toàn đáy (iPhone tai thỏ)
   probe.style.cssText = 'position:absolute;visibility:hidden;padding-bottom:env(safe-area-inset-bottom);padding-top:env(safe-area-inset-top)';
-  scene.append(cv, hint, probe);
+  scene.append(cv, probe);
   const g = cv.getContext('2d');
 
   /* ---------- 2) TUYẾT ---------- */
@@ -126,6 +124,7 @@
     if (!w || !hh || (w === W && hh === H)) return;
     const old = h, d = Math.min(window.devicePixelRatio || 1, 2), cs = getComputedStyle(probe);
     W = w; H = hh; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+    if (f) { sky.width = W * d; sky.height = H * d; f.setTransform(d, 0, 0, d, 0, 0); rockets = []; sparks = []; }
     safeTop = parseFloat(cs.paddingTop) || 0;
     floor = 14 + (parseFloat(cs.paddingBottom) || 0);
     maxH = Math.min(SNOW_MAX, H * .11);
@@ -133,7 +132,6 @@
     h = Array.from({ length: n }, (_, i) => old.length ? old[Math.round(i / (n - 1) * (old.length - 1))] : limit(i) * .55);
     flakes = Array.from({ length: Math.round(Math.min(95, W * H / 3200) * (still ? .35 : 1)) }, () => newFlake(true));
     petals = Array.from({ length: still ? 3 : 9 }, () => newPetal(true));
-    scene.style.setProperty('--hint', Math.round(floor + maxH + 6) + 'px');
 
     bulbs = [];                                       // dây đèn: 2 nhịp võng ở mép trên
     const span = W / 2, per = Math.max(4, Math.round(span / 36));
@@ -219,6 +217,117 @@
     g.globalAlpha = 1;
   }
 
+  /* ---------- NĂM MỚI: LỜI CHÚC + ĐÔI CHIBI ---------- */
+  const content = scene.querySelector('.choose-content');
+  if (content) content.insertAdjacentHTML('afterbegin', '<p class="ny-banner"><b>Chúc Mừng Năm Mới</b><strong>2027</strong></p>');
+
+  /* que pháo bông cầm tay: (x, y) là đầu que đang cháy */
+  const sparkler = (hx, hy, x, y, delay) => {
+    const rays = Array.from({ length: 10 }, (_, i) => {
+      const a = i * Math.PI / 5, r = i % 2 ? 13 : 21;
+      return `M${(Math.cos(a) * 5).toFixed(1)} ${(Math.sin(a) * 5).toFixed(1)}L${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`;
+    }).join('');
+    return `<path d="M${hx} ${hy}L${x} ${y}" stroke="#d9c7b0" stroke-width="3" stroke-linecap="round"/>
+      <g transform="translate(${x} ${y})"><g class="ny-spark" style="animation-delay:${delay}s">
+      <circle r="17" fill="url(#tet-glow)"/><path d="${rays}" stroke="#ffe27a" stroke-width="2.4" stroke-linecap="round"/><circle r="4" fill="#fff"/></g></g>`;
+  };
+
+  /* mượn lại đôi chibi ở trang cuối (đổi id để không trùng) */
+  const source = document.querySelector('#couple svg');
+  if (source) {
+    const couple = document.createElement('div');
+    couple.className = 'ny-couple';
+    couple.setAttribute('role', 'img');
+    couple.setAttribute('aria-label', 'Đôi chibi ôm nhau cầm pháo bông đón năm mới');
+    couple.innerHTML = source.outerHTML.replace(/pStripe2|gDress2|chibiBraid/g, (id) => id + '-ny');
+    const svg = couple.firstElementChild;
+    svg.setAttribute('viewBox', '-134 84 268 321');
+    svg.setAttribute('preserveAspectRatio', 'xMidYMax meet');
+    svg.insertAdjacentHTML('beforeend',
+      sparkler(-74, 308, -110, 258, 0) +
+      `<path d="M70 278Q80 306 100 306" stroke="#ffe0cc" stroke-width="12" stroke-linecap="round" fill="none"/>` +
+      sparkler(100, 306, 114, 252, -.23) +
+      `<circle cx="101" cy="305" r="8.5" fill="#ffe0cc" stroke="#f3bfa0" stroke-width="1.4"/>
+       <circle cx="-74" cy="308" r="8.5" fill="#ffe0cc" stroke="#f3bfa0" stroke-width="1.4"/>`);
+    scene.appendChild(couple);
+  }
+
+  /* ---------- PHÁO HOA (nằm sau chữ và thẻ) ---------- */
+  const sky = document.createElement('canvas');
+  sky.className = 'ny-fire'; sky.setAttribute('aria-hidden', 'true');
+  scene.appendChild(sky);
+  const f = sky.getContext('2d');
+  const COLORS = ['#ffd45e', '#ff6f9f', '#ff6b5c', '#7fe6ff', '#a6ff9e', '#d8a6ff', '#ffffff'];
+  const GLOW = COLORS.map((c) => sprite(c, .12));
+  let rockets = [], sparks = [], nextShot = 0, shots = 0;
+
+  function launch() {
+    const side = shots % 2;                          // luân phiên trái / phải cho cân
+    const ty = H * rand(.09, .42);
+    rockets.push({
+      x: W * (side ? rand(.56, .86) : rand(.14, .44)), y: H, ty, vx: rand(-18, 18),
+      vy: -Math.sqrt(2 * 420 * (H - ty)),
+      c: Math.random() * COLORS.length | 0, heart: shots % 4 === 2
+    });
+    shots++;
+  }
+
+  function explode(r) {
+    const size = Math.max(70, Math.min(170, Math.min(W, H) * .27));
+    const n = r.heart ? 46 : 58;
+    const second = Math.random() < .5 ? (r.c + 1 + (Math.random() * 3 | 0)) % COLORS.length : r.c;
+    for (let i = 0; i < n; i++) {
+      const a = i / n * Math.PI * 2;
+      let vx, vy;
+      if (r.heart) {                                 // pháo hoa hình trái tim
+        vx = Math.pow(Math.sin(a), 3);
+        vy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 16;
+      } else {                                       // hai lớp tròn
+        const k = i % 3 ? rand(.82, 1) : rand(.4, .55);
+        vx = Math.cos(a) * k; vy = Math.sin(a) * k;
+      }
+      const max = rand(1.3, 1.9);
+      sparks.push({ x: r.x, y: r.y, vx: vx * size * 2.2, vy: vy * size * 2.2, life: max, max,
+        c: r.heart ? 1 : (i % 3 ? r.c : second) });
+    }
+  }
+
+  function fireworks(dt) {
+    if ((nextShot -= dt) <= 0) {
+      launch();
+      nextShot = still ? 4 : rand(.45, 1.15);
+    }
+    rockets = rockets.filter((r) => {
+      r.vy += 420 * dt; r.x += r.vx * dt; r.y += r.vy * dt;
+      if (r.vy < -30 && r.y > r.ty) return true;
+      explode(r);
+      return false;
+    });
+    const drag = Math.exp(-2.3 * dt);
+    sparks = sparks.filter((s) => {
+      s.vx *= drag; s.vy = s.vy * drag + 70 * dt; s.x += s.vx * dt; s.y += s.vy * dt;
+      return (s.life -= dt) > 0;
+    });
+
+    f.clearRect(0, 0, W, H);
+    f.globalCompositeOperation = 'lighter';
+    f.lineCap = 'round';
+    rockets.forEach((r) => {
+      f.strokeStyle = 'rgba(255,226,160,.75)'; f.lineWidth = 2.2;
+      f.beginPath(); f.moveTo(r.x, r.y); f.lineTo(r.x - r.vx * .07, r.y - r.vy * .07); f.stroke();
+      f.globalAlpha = 1; f.drawImage(GLOW[r.c], r.x - 4, r.y - 4, 8, 8);
+    });
+    sparks.forEach((s) => {
+      const t = s.life / s.max;
+      const a = Math.min(1, t * 1.8) * (t < .35 ? .55 + .45 * Math.random() : 1);   // lấp lánh khi sắp tắt
+      f.globalAlpha = a * .7; f.strokeStyle = COLORS[s.c]; f.lineWidth = 2;
+      f.beginPath(); f.moveTo(s.x, s.y); f.lineTo(s.x - s.vx * .075, s.y - s.vy * .075); f.stroke();
+      f.globalAlpha = a; f.drawImage(GLOW[s.c], s.x - 4.5, s.y - 4.5, 9, 9);
+    });
+    f.globalAlpha = 1;
+    f.globalCompositeOperation = 'source-over';
+  }
+
   /* ---------- 3) VUỐT ĐỂ DỌN ---------- */
   function sweep(x, y, dx) {
     flakes.forEach((f) => {                            // quạt luôn tuyết đang rơi
@@ -243,7 +352,6 @@
     for (let k = Math.min(5, 1 + removed / 40 | 0); k > 0 && chunks.length < 180; k--) {
       chunks.push({ x: x + rand(-18, 18), y: H - floor - rand(4, 26), vx: dir * rand(30, 200), vy: rand(-260, -70), r: rand(1.5, 4.5), life: rand(.45, .9) });
     }
-    hint.classList.add('gone');
   }
 
   let prev = null;
@@ -267,7 +375,7 @@
   function loop(now) {
     raf = requestAnimationFrame(loop);
     const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
-    update(dt); draw();
+    update(dt); draw(); fireworks(dt);
   }
   function sync() {
     const on = scene.classList.contains('is-active');
