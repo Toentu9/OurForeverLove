@@ -9,7 +9,7 @@ window.Winter = (() => {
     { x: 16, y: 30, title: 'Điều lun nhớ 1', text: 'Mùa đông nào cũng có nhau và ôm nhau' },
     { x: 38, y: 19, title: 'Điều lun nhớ 2', text: 'Cùng nhau yêu thương và vun vén cho nhau từng điều nhỏ nhặt' },
     { x: 68, y: 25, title: 'Điều lun nhớ 3', text: 'Mỗi lần giận nhau, tụi mình nhường nhau 1 xíu. Hong được đi ngủ để người còn lại tổn thương' },
-    { x: 83, y: 46, title: 'Điều lun nhớ 4', text: 'Cùng cố gắng học và làm, để sau này có một tương lại hạnh phúc cùng nhau.' },
+    { x: 83, y: 46, title: 'Điều lun nhớ 4', text: 'Cùng cố gắng học và làm, để sau này có một tương lai hạnh phúc cùng nhau.' },
     { x: 27, y: 54, title: 'Điều lun nhớ 5', text: 'Luôn ở bên nhau, hong bao giờ xa nhau' },
   ];
 
