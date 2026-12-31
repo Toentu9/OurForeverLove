@@ -86,3 +86,33 @@
     sparks([[10, 9, 9], [87, 7, 11], [23, 22, 7], [78, 19, 8], [6, 36, 8], [94, 33, 7], [14, 55, 10], [88, 58, 9], [32, 6, 6], [68, 4, 7], [5, 70, 7], [95, 74, 8]],
       ['#ffd3e4', '#ff9dbd', '#fff']));
 })();
+
+/* Trang thư: chạm vào một ảnh trong vòng xoay → xem ảnh lớn */
+(() => {
+  'use strict';
+  const gallery = document.getElementById('gallery');
+  if (!gallery) return;
+  const view = document.createElement('div');
+  view.className = 'photo-view';
+  view.innerHTML = '<img alt="" /><button type="button" aria-label="Đóng ảnh">×</button>';
+  document.body.appendChild(view);
+  const big = view.querySelector('img');
+  let card = null, x = 0, y = 0, openedAt = 0;
+  const close = () => view.classList.remove('open');
+
+  gallery.addEventListener('pointerdown', (e) => {
+    card = e.target.closest('.mcard'); x = e.clientX; y = e.clientY;
+  });
+  gallery.addEventListener('pointerup', (e) => {
+    if (card && Math.hypot(e.clientX - x, e.clientY - y) < 8) {   // chạm, không phải vuốt
+      const img = card.querySelector('img');
+      big.src = img.src; big.alt = img.alt;
+      openedAt = performance.now();
+      view.classList.add('open');
+    }
+    card = null;
+  });
+  gallery.addEventListener('pointercancel', () => { card = null; });
+  view.addEventListener('click', () => { if (performance.now() - openedAt > 350) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+})();
