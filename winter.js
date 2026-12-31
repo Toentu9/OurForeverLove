@@ -100,13 +100,13 @@ window.Winter = (() => {
   }
 
   /* ---------- 1) TRÁI TIM BĂNG XOAY ---------- */
-  const ice = ['#1d5fb8', '#2f86d6', '#55b4ee', '#8fd6fa'].map((c) => sprite(c, false));
-  const crystals = ['#2a73c9', '#4aa8e8'].map((c) => sprite(c, true));
-  const snowBlue = sprite('#8ec5ee', true);
+  const ice = ['#4a9be8', '#6fc0f5', '#a5dcfb', '#e0f4ff'].map((c) => sprite(c, false));
+  const crystals = ['#a9dcff', '#e8f7ff'].map((c) => sprite(c, true));
+  const snowBlue = sprite('#dff1ff', true);
   let pts = [], snowA = [];
 
   /* Trái tim 3D: đường viền tim chuẩn, phồng ra hai mặt như chiếc gối */
-  const shades = ['#0b3f8c', '#1660bd', '#2a82d8', '#4fb0ee', '#8ed6ff'].map((c) => sprite(c, false));
+  const shades = ['#2f7fd6', '#4fa6ea', '#77c6f8', '#b4e4ff', '#ffffff'].map((c) => sprite(c, false));
   const outline = (u) => ({                     // u chạy 0…2π quanh mép tim
     x: Math.sin(u) ** 3 * 1.12,
     y: (13 * Math.cos(u) - 5 * Math.cos(2 * u) - 2 * Math.cos(3 * u) - Math.cos(4 * u) + 2.5) / 14.3,
@@ -141,7 +141,7 @@ window.Winter = (() => {
       const spin = t * .8, a = spin - .42 * Math.sin(2 * spin);      // xoay đủ 360°, chậm lại ở mặt chính; .8 = tốc độ
       const ca = Math.cos(a), sa = Math.sin(a), beat = 1 + Math.sin(t * 2.2) * .02;
       const glow = g.createRadialGradient(cx, cy, 0, cx, cy, R * 1.9);
-      glow.addColorStop(0, 'rgba(110,190,250,.34)'); glow.addColorStop(1, 'rgba(110,190,250,0)');
+      glow.addColorStop(0, 'rgba(150,210,255,.36)'); glow.addColorStop(1, 'rgba(150,210,255,0)');
       g.fillStyle = glow; g.fillRect(cx - R * 2, cy - R * 2, R * 4, R * 4);
       pts.map((p) => ({ p, x: p.x * ca + p.z * sa, z: -p.x * sa + p.z * ca, nx: p.nx * ca + p.nz * sa, nz: -p.nx * sa + p.nz * ca }))
         .sort((m, n) => m.z - n.z)
@@ -167,7 +167,7 @@ window.Winter = (() => {
     scene.appendChild(cv);
     scene.style.touchAction = 'none';           // để vuốt không bị trình duyệt giành mất
     let falling = [], bits = [], before = 0, last = null;
-    const fresh = (W, H, anywhere) => ({ x: rand(20, W - 20), y: anywhere ? rand(0, H * .8) : rand(-120, -30), r: rand(13, 23), v: rand(35, 80), p: rand(0, 7), spin: rand(-1, 1) });
+    const fresh = (W, H, anywhere) => ({ x: rand(20, W - 20), y: anywhere ? rand(0, H * .8) : rand(-120, -30), r: rand(9, 17), v: rand(35, 80), p: rand(0, 7), spin: rand(-1, 1) });
     function add(x, y, vx, vy, r, life, g, flake) {
       if (bits.length > 420) bits.shift();
       bits.push({ x, y, vx, vy, r, life, max: life, g, img: flake ? crystals[(Math.random() * 2) | 0] : ice[(Math.random() * 4) | 0], a: rand(0, 7) });
@@ -245,11 +245,6 @@ window.Winter = (() => {
         }
       });
       g.globalCompositeOperation = 'source-over';
-      [['#122a4a', .86, 0], ['#d9ecfa', .92, 2]].forEach(([c, base, ph]) => {   // đồi tuyết
-        g.fillStyle = c; g.beginPath(); g.moveTo(0, H);
-        for (let x = 0; x <= W + 10; x += 10) g.lineTo(x, H * base + Math.sin(x / W * 7 + ph) * H * .025);
-        g.lineTo(W, H); g.fill();
-      });
       drawSnow(g, snowB, snowWhite, t, W, H);
     });
 
@@ -311,6 +306,105 @@ window.Winter = (() => {
   });
 
   const winterFx = touchFx($('#scene-winter')), giftFx = touchFx(gift);
+
+  /* ---------- KHÔNG KHÍ GIÁNG SINH (dùng chung cho 3 trang mùa đông) ---------- */
+  const xmas = (() => {
+    const svg = (cls, box, body, extra = '') => `<svg class="${cls}" viewBox="${box}" aria-hidden="true" ${extra}>${body}</svg>`;
+    const LIGHTS = ['#ffd45e', '#ff5d6c', '#7fe6b0', '#8fd6ff'];
+
+    /* dây thông + đèn + nơ đỏ trên mép trên */
+    const sag = (x) => 7 + 76 * (x / 180) * (1 - x / 180);
+    const needles = Array.from({ length: 31 }, (_, i) => {
+      const x = i * 6, y = sag(x);
+      return `<path d="M${x - 7} ${y - 6}L${x} ${y}L${x + 7} ${y - 5}M${x - 6} ${y + 7}L${x} ${y}L${x + 8} ${y + 6}" stroke="${i % 2 ? '#2f8a55' : '#1f7355'}"/>`;
+    }).join('');
+    const swag = (n) => svg('xm-swag', '0 0 180 52', `
+      <g fill="none" stroke-width="3.2" stroke-linecap="round">${needles}</g>
+      ${[28, 62, 96, 130, 162].map((x, i) => `<g class="xm-bulb" style="color:${LIGHTS[(i + n) % 4]};animation-delay:${-(i + n * 3) * .37}s">
+        <circle cx="${x}" cy="${sag(x) + 10}" r="8" fill="currentColor" opacity=".25"/>
+        <ellipse cx="${x}" cy="${sag(x) + 10}" rx="3.4" ry="4.8" fill="currentColor"/></g>`).join('')}
+      <g fill="#d7263d"><path d="M0 8C-13-3-15 17 0 10C15 17 13-3 0 8Z"/><path d="M-2 11l-7 14 6-2 3 5 2-16ZM2 11l7 14-6-2-3 5-2-16Z"/></g>
+      <circle cy="9" r="3.4" fill="#ffd45e"/>`);
+    const garland = `<div class="xm-garland">${Array.from({ length: 13 }, (_, n) => swag(n)).join('')}</div>`;
+
+    /* cây thông nhỏ phủ tuyết */
+    const pine = (x, y, s, color = '#1f6b52') => `<g transform="translate(${x} ${y}) scale(${s})">
+      <rect x="-4" y="-10" width="8" height="12" fill="#6b4332"/>
+      ${[[-10, 28], [-30, 23], [-49, 17]].map(([b, w]) => `<path d="M${-w} ${b}Q0 ${b + 7} ${w} ${b}L0 ${b - 30}Z" fill="${color}"/>
+        <path d="M${-w} ${b}q7-1 10-6q4 6 9 1" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`).join('')}
+    </g>`;
+    const dots = (list) => list.map(([x, y], i) => `<circle class="xm-bulb" cx="${x}" cy="${y}" r="2.6" fill="${LIGHTS[i % 4]}" style="color:${LIGHTS[i % 4]};animation-delay:${-i * .41}s"/>`).join('');
+
+    /* góc trái: cây thông + người tuyết */
+    const left = svg('xm-corner xm-corner--left', '0 0 160 150', `
+      ${pine(34, 130, 1.5)} ${pine(72, 122, .9, '#2f8a63')}
+      ${dots([[22, 108], [46, 112], [30, 84], [40, 66], [16, 118], [52, 96]])}
+      <g transform="translate(108 0)">
+        <path d="M-19 96l-18-14m7 5l-1-9M19 96l18-16m-7 6l9 0" stroke="#6b4332" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <circle cy="115" r="24" fill="#fff"/><circle cy="80" r="17" fill="#fff"/>
+        <path d="M-15 92Q0 101 15 92L16 98Q0 108-16 98Z" fill="#d7263d"/><path d="M8 100l9 20-9 3-6-21Z" fill="#d7263d"/>
+        <rect x="-11" y="50" width="22" height="18" rx="2" fill="#2b2c4a"/><rect x="-17" y="65" width="34" height="5" rx="2.5" fill="#2b2c4a"/><rect x="-11" y="61" width="22" height="4" fill="#d7263d"/>
+        <circle cx="-6" cy="77" r="2.2" fill="#2b2c4a"/><circle cx="6" cy="77" r="2.2" fill="#2b2c4a"/><path d="M0 81l13 4-13 2Z" fill="#ff9a2e"/>
+        <circle cy="112" r="2.6" fill="#2b2c4a"/><circle cy="123" r="2.6" fill="#2b2c4a"/>
+      </g>
+      <ellipse cx="72" cy="140" rx="84" ry="10" fill="#f3f8ff"/>`);
+
+    /* góc phải: ngôi nhà sáng đèn */
+    const right = svg('xm-corner xm-corner--right', '0 0 160 150', `
+      <g class="xm-smoke" fill="#fff"><circle cx="101" cy="42" r="6"/><circle cx="108" cy="28" r="8"/><circle cx="118" cy="13" r="10"/></g>
+      <rect x="94" y="52" width="14" height="28" fill="#8e3b46"/><rect x="91" y="49" width="20" height="7" rx="3.5" fill="#fff"/>
+      <ellipse cx="72" cy="116" rx="70" ry="44" fill="#ffcf6b" opacity=".16"/>
+      <rect x="34" y="88" width="80" height="50" fill="#a5525a"/>
+      <path d="M22 93L74 52L126 93Z" fill="#6f2f45"/>
+      <path d="M22 93L74 52L126 93q-7 6-13 0q-4-6-9-6L74 63L44 87q-5 0-9 6q-6 6-13 0Z" fill="#fff"/>
+      <g class="xm-window"><rect x="42" y="102" width="20" height="18" rx="3" fill="#ffd978"/><rect x="88" y="102" width="20" height="18" rx="3" fill="#ffd978"/><circle cx="74" cy="82" r="6" fill="#ffd978"/></g>
+      <path d="M52 102v18M42 111h20M98 102v18M88 111h20" stroke="#8e3b46" stroke-width="2"/>
+      <path d="M65 138v-25q10-10 20 0v25Z" fill="#5a3540"/>
+      <circle cx="75" cy="118" r="5.5" fill="none" stroke="#2f8a55" stroke-width="3.6"/><circle cx="75" cy="124" r="2.2" fill="#d7263d"/>
+      ${dots([[34, 92], [47, 82], [60, 72], [88, 72], [101, 82], [114, 92]])}
+      ${pine(136, 138, 1.15)}
+      <ellipse cx="86" cy="142" rx="84" ry="10" fill="#f3f8ff"/>`);
+
+    const hills = svg('xm-hills', '0 0 400 100', `
+      <path d="M0 40C60 14 130 20 200 46C270 70 330 20 400 28V100H0Z" fill="#aebfe4"/>
+      <path d="M0 62C70 42 130 70 210 74C290 76 335 46 400 56V100H0Z" fill="#f3f8ff"/>`, 'preserveAspectRatio="none"');
+
+    const far = [[27, 1], [31, .7], [66, .75], [70, 1.05]].map(([x, s]) =>
+      svg('xm-far', '-30 -80 60 84', pine(0, 0, 1, '#3d6f86'), `style="left:${x}%;--s:${s}"`)).join('');
+
+    /* xe tuần lộc bay ngang trời */
+    const deer = (x, nose) => `<g transform="translate(${x} 36)">
+      <ellipse rx="15" ry="7"/><path d="M8-3L17-16L23-13L14 3Z"/><ellipse cx="23" cy="-15" rx="7" ry="4.4" transform="rotate(20 23 -15)"/>
+      <path d="M19-19l-4-10m2 5l-6-2M22-19l3-10m-2 6l6-2M9 4l10 8h7M4 5l7 12M-9 4l-10 10M-12 1l-13 7M-14-2l-6-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      ${nose ? '<circle cx="30" cy="-13" r="2.8" fill="#ff5d6c"/>' : ''}</g>`;
+    const sleigh = `<div class="xm-sleigh">${svg('', '0 0 220 70', `<g fill="currentColor">
+      <path d="M52 30Q110 46 190 27" fill="none" stroke="currentColor" stroke-width="1"/>
+      <circle cx="22" cy="31" r="11"/><path d="M8 29C6 46 15 52 30 52H56C66 52 71 44 70 34L58 42H30C21 42 17 37 17 29Z"/>
+      <path d="M8 61H62C74 61 78 53 72 49M20 52v9M52 52v9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="44" cy="34" r="10"/><circle cx="47" cy="21" r="6"/><path d="M41 18Q42 7 33 9Q48 2 53 17Z"/><circle cx="33" cy="9" r="3"/>
+      <path d="M46 31l12 1" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      ${deer(105, false)}${deer(170, true)}</g>
+      <g fill="#fff"><circle cx="2" cy="50" r="1.8"/><circle cx="-12" cy="56" r="1.3"/><circle cx="-26" cy="52" r="1"/></g>`)}</div>`;
+
+    const moon = `<i class="xm-moon"></i>`;
+
+    /* cây thông lớn sau hộp quà */
+    const tiers = [[252, 98, 74], [208, 84, 70], [164, 70, 64], [122, 54, 58], [84, 38, 56]];
+    const bigTree = svg('xm-tree', '0 0 220 270', `
+      <rect x="98" y="244" width="24" height="26" rx="3" fill="#6b4332"/>
+      ${tiers.map(([y, w, h], i) => `<path d="M${110 - w} ${y}Q110 ${y + 18} ${110 + w} ${y}Q${110 + w * .3} ${y - h * .45} 110 ${y - h}Q${110 - w * .3} ${y - h * .45} ${110 - w} ${y}Z" fill="${i % 2 ? '#1f7355' : '#1a644c'}"/>
+        <path d="M${110 - w} ${y}q${w * .2} 0 ${w * .34} -10q${w * .14} 14 ${w * .34} 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>`).join('')}
+      <g fill="none" stroke="#ffe9b0" stroke-width="1.4" opacity=".75"><path d="M80 90Q112 112 138 98M62 130Q112 162 164 132M46 172Q108 212 182 170M30 216Q108 262 196 214"/></g>
+      ${dots([[86, 95], [104, 101], [122, 102], [137, 98], [68, 135], [88, 146], [112, 150], [136, 146], [158, 135], [54, 178], [78, 192], [104, 197], [132, 195], [158, 186], [176, 174], [40, 222], [64, 236], [92, 242], [122, 242], [150, 236], [178, 224]])}
+      ${[[96, 72, '#d7263d'], [130, 122, '#ffd45e'], [82, 122, '#8fd6ff'], [150, 164, '#d7263d'], [70, 166, '#ffd45e'], [172, 206, '#8fd6ff'], [48, 206, '#d7263d']]
+        .map(([x, y, col]) => `<circle cx="${x}" cy="${y}" r="7" fill="${col}"/><circle cx="${x - 2}" cy="${y - 2.4}" r="1.8" fill="#fff" opacity=".8"/>`).join('')}
+      <circle class="xm-star-glow" cx="110" cy="28" r="24" fill="#ffd45e" opacity=".25"/>
+      <path d="M110 8l6 13 14 2-10 10 2 15-12-7-12 7 2-15-10-10 14-2Z" fill="#ffd45e" stroke="#fff3c4" stroke-width="2" stroke-linejoin="round"/>`);
+
+    const html = (extra) => `<div class="xm" aria-hidden="true">${moon}${sleigh}${hills}${far}${extra}${left}${right}${garland}</div>`;
+    [['#iceCanvas', ''], ['#auroraCanvas', ''], ['#giftCanvas', bigTree]]
+      .forEach(([cv, extra]) => $(cv).insertAdjacentHTML('afterend', html(extra)));
+  })();
 
   /* ---------- giao tiếp với script.js ---------- */
   const showNav = (id, ms) => setTimeout(() => $(`#${id} .nav-heart`).classList.add('show'), ms);
