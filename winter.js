@@ -10,7 +10,7 @@ window.Winter = (() => {
     { x: 38, y: 19, title: 'Ước mơ 2', text: 'Cùng nhau yêu thương và vun vén cho nhau từng điều nhỏ nhặt' },
     { x: 68, y: 25, title: 'Ước mơ 3', text: 'Mỗi lần giận nhau, tụi mình nhường nhau 1 xíu. Hong được đi ngủ để người còn lại tổn thương' },
     { x: 83, y: 46, title: 'Ước mơ 4', text: 'Cùng cố gắng học và làm, để sau này có một tương lại hạnh phúc cùng nhau.' },
-    { x: 27, y: 54, title: 'Ước mơ 5', text: 'Luôn ở bên nhau, hong bao giờ xa nhau.' },
+    { x: 27, y: 54, title: 'Ước mơ 5', text: 'Luôn ở bên nhau, hong bao giờ xa nhau' },
   ];
 
   /* ✏️ LỜI NHẮN BAY LÊN TỪ HỘP QUÀ – mỗi ảnh lấy lần lượt một câu */
