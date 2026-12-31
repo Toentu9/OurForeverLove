@@ -96,3 +96,125 @@
 #wishStars .wstar { pointer-events:auto; touch-action:manipulation; }
 #scene-aurora .wishcard { z-index:8; }
 .wishcard img { display:block; width:100%; max-height:32vh; object-fit:cover; border-radius:14px; margin:0 auto 12px; }
+
+/* =========================================================
+   KHÔNG KHÍ GIÁNG SINH – nền đêm, đồ trang trí, nút bông tuyết
+   ========================================================= */
+#scene-winter, #scene-gift {
+  background:
+    radial-gradient(1.5px 1.5px at 14% 22%, #fff9 50%, #0000 51%),
+    radial-gradient(1px 1px at 33% 41%, #fff8 50%, #0000 51%),
+    radial-gradient(1.5px 1.5px at 58% 17%, #fff9 50%, #0000 51%),
+    radial-gradient(1px 1px at 72% 36%, #fff7 50%, #0000 51%),
+    radial-gradient(1px 1px at 91% 49%, #fff8 50%, #0000 51%),
+    radial-gradient(1px 1px at 7% 57%, #fff7 50%, #0000 51%),
+    radial-gradient(ellipse 90% 32% at 50% 84%, rgba(255, 205, 165, .42), #0000 72%),
+    linear-gradient(180deg, #0a1640 0%, #16295f 36%, #34488a 62%, #6d6aa6 82%, #c79dc0 100%);
+}
+#scene-winter .wtitle, #scene-aurora .wtitle, #scene-gift .wtitle {
+  top: max(7vh, 58px); color: #fff8f0;
+  text-shadow: 0 2px 10px rgba(8, 14, 50, .7), 0 0 26px rgba(255, 196, 120, .6);
+}
+
+.xm, .xm > * { position: absolute; pointer-events: none; }
+.xm { inset: 0; z-index: 1; overflow: hidden; }
+
+.xm-garland { top: env(safe-area-inset-top, 0px); left: 0; right: 0; display: flex; justify-content: center; }
+.xm-swag { flex: none; width: 180px; height: 52px; overflow: visible; }
+.xm-bulb { animation: xm-glow 1.9s ease-in-out infinite; }
+@keyframes xm-glow { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 4px currentColor); } 50% { opacity: .45; filter: none; } }
+
+.xm-moon {
+  right: 11%; top: 17vh; width: clamp(38px, 7vh, 58px); aspect-ratio: 1; border-radius: 50%;
+  background:
+    radial-gradient(circle at 62% 36%, #f1d48a99 0 9%, #0000 11%),
+    radial-gradient(circle at 40% 66%, #f1d48a99 0 13%, #0000 15%),
+    radial-gradient(circle at 72% 68%, #f1d48a80 0 6%, #0000 8%),
+    radial-gradient(circle at 36% 34%, #fffdf2, #ffe9ad 70%, #f6d68a);
+  box-shadow: 0 0 22px 6px rgba(255, 226, 160, .45), 0 0 70px 22px rgba(255, 226, 160, .2);
+}
+
+.xm-sleigh { left: 0; top: max(17vh, 148px); width: clamp(150px, 30vw, 230px); color: #ffe3a6; transform: translateX(-130%); filter: drop-shadow(0 0 6px rgba(255, 220, 150, .6)); }
+.xm-sleigh svg { display: block; width: 100%; overflow: visible; }
+.scene.play .xm-sleigh { animation: xm-fly 15s linear 1.2s infinite; }
+@keyframes xm-fly {
+  0% { transform: translate(-130%, 24px) rotate(-5deg); }
+  28% { transform: translate(calc(50vw - 50%), -8px) rotate(-3deg); }
+  56%, 100% { transform: translate(calc(100vw + 30%), -30px) rotate(-7deg); }
+}
+
+.xm-hills { left: 0; bottom: 0; width: 100%; height: clamp(90px, 16vh, 160px); }
+.xm-corner { bottom: 2.4vh; width: clamp(124px, min(36vw, 36vh), 280px); overflow: visible; }
+.xm-corner--left { left: 0; }
+.xm-corner--right { right: 0; }
+.xm-far { bottom: 9vh; width: calc(44px * var(--s)); transform: translateX(-50%); }
+@media (max-width: 700px) { .xm-far { display: none; } }
+
+.xm-window { animation: xm-warm 3.2s ease-in-out infinite; }
+@keyframes xm-warm { 0%, 100% { opacity: 1; } 50% { opacity: .78; } }
+.xm-smoke { opacity: .35; animation: xm-smoke 4s ease-in-out infinite; }
+@keyframes xm-smoke { 0%, 100% { translate: 0 0; opacity: .35; } 50% { translate: 4px -6px; opacity: .2; } }
+
+.xm-tree { left: 50%; bottom: 15vh; height: min(58vh, 112vw); transform: translateX(-50%); overflow: visible; filter: drop-shadow(0 0 18px rgba(255, 214, 130, .25)); }
+.xm-star-glow { animation: xm-twinkle 1.8s ease-in-out infinite; }
+@keyframes xm-twinkle { 0%, 100% { opacity: .12; } 50% { opacity: .3; } }
+
+/* chữ gợi ý: viên thuốc tối để đọc rõ trên tuyết */
+.wcount, .ghint {
+  z-index: 4; left: 50%; right: auto; width: max-content; max-width: 88vw; translate: -50% 0;
+  padding: 8px 16px; border-radius: 999px; color: #fff; text-shadow: none; font-size: 14px; letter-spacing: .02em;
+  background: rgba(24, 30, 78, .72); box-shadow: 0 4px 14px rgba(8, 14, 50, .3);
+}
+@media (max-width: 420px) {
+  .ghint { font-size: 13px; letter-spacing: 0; padding: 7px 12px; }
+}
+
+/* thiệp lời ước viền kẹo gậy, ảnh bay dán băng keo Noel */
+.wishcard {
+  border: 6px solid transparent;
+  background:
+    linear-gradient(#fffaf4, #fffaf4) padding-box,
+    repeating-linear-gradient(45deg, #c8203c 0 9px, #fff 9px 18px) border-box;
+}
+.wishcard b { color: #a5162e; }
+.flyer { background: #fffaf4; }
+.flyer::before {
+  content: ""; position: absolute; top: -7px; left: 50%; width: 46%; height: 14px; translate: -50% 0; rotate: -3deg; border-radius: 2px;
+  background: repeating-linear-gradient(45deg, #c8203c 0 6px, #fff3e8 6px 10px, #1f7355 10px 16px, #fff3e8 16px 20px); opacity: .94;
+}
+.flyer span { color: #a5162e; }
+#scene-gift .greplay { z-index: 4; border-color: #ffd45e; background: #fffaf4; color: #a5162e; font-weight: 600; }
+
+/* ---------- nút chuyển trang hình bông tuyết ---------- */
+.nav-heart.nav-snow {
+  width: clamp(62px, 6vw, 76px); aspect-ratio: 1; border-radius: 50%;
+  filter: drop-shadow(0 0 10px rgba(150, 218, 255, .95)) drop-shadow(0 6px 10px rgba(8, 20, 60, .45));
+}
+.nav-snow::before {
+  content: ""; position: absolute; inset: -20%; border-radius: 50%;
+  background: radial-gradient(circle, rgba(24, 50, 120, .62) 40%, rgba(120, 200, 255, .28) 58%, transparent 70%);
+  animation: xm-halo 1.8s ease-in-out infinite;
+}
+.nav-heart.nav-snow svg { position: relative; overflow: visible; transform-origin: 50% 50%; animation: xm-spin 10s linear infinite; }
+.nav-heart.nav-snow.show:hover svg { animation-duration: 3s; }
+.nav-heart.nav-snow:focus-visible { outline: 3px solid #bfe8ff; outline-offset: 8px; border-radius: 50%; }
+@keyframes xm-spin { to { transform: rotate(360deg); } }
+@keyframes xm-halo { 0%, 100% { transform: scale(.92); opacity: .75; } 50% { transform: scale(1.1); opacity: 1; } }
+
+@media (max-height: 460px) and (orientation: landscape) {
+  #scene-winter .wtitle, #scene-aurora .wtitle, #scene-gift .wtitle { top: 40px; font-size: 30px; }
+  .xm-corner { width: 120px; }
+  .xm-moon, .xm-far { display: none; }
+  .nav-heart.nav-snow { width: 46px; }
+  .wcount { bottom: 66px; }
+}
+.scene:not(.is-active) .xm * , .scene:not(.is-active) .nav-snow * { animation-play-state: paused !important; }
+
+/* lời ước chưa gắn ảnh thì ẩn khung ảnh (tránh biểu tượng ảnh lỗi) */
+.wishcard img:not([src]) { display: none; }
+@media (max-width: 360px) {
+  #scene-winter .wtitle, #scene-aurora .wtitle, #scene-gift .wtitle { font-size: 29px; }
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  .xm-sleigh { top: 66px; width: 130px; }
+}
