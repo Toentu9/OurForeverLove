@@ -263,7 +263,8 @@ window.Winter = (() => {
     b.addEventListener('click', () => {
       seen.add(i); b.classList.add('seen');
       $('#wishTitle').textContent = w.title; $('#wishText').textContent = w.text;
-      $('#wishImage').src = 'images/winter/' + w.image; $('#wishImage').alt = 'Ảnh cho ' + w.title;
+      const wishImage = $('#wishImage');
+      if (wishImage && w.image) { wishImage.src = 'images/winter/' + w.image; wishImage.alt = 'Ảnh cho ' + w.title; }
       card.classList.add('show');
       count.textContent = seen.size === WISHES.length ? 'Mình cùng nhau biến từng điều thành thật nha ♡' : `Đã mở ${seen.size}/${WISHES.length} ngôi sao`;
     });
