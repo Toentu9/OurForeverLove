@@ -15,6 +15,7 @@
 
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="winter.css" />
+  <link rel="stylesheet" href="love.css" />
   <link rel="stylesheet" href="tet.css" />
   <link rel="stylesheet" href="love.css" />
 </head>
@@ -87,7 +88,7 @@
         <h2 class="time-title" id="timeTitle">Our Time Together</h2>
 
         <div class="time-panel" id="timePanel">
-          <!-- ✏️ ĐỔI NGÀY BẮT ĐẦU: sửa START_DATE trong script.js VÀ dòng "từ 19 . 11 . 2025" bên dưới -->
+          <!-- Ngày bắt đầu được cài trong script.js -->
           <div class="time-card">
             <span class="time-card__tag">Mình đã bên nhau</span>
 
@@ -537,6 +538,22 @@
       </div>
 
       <h2 class="final__text" id="finalText">Continue<br />Forever Love</h2>
+
+      <button class="replay music-btn" id="musicBtn" type="button">♫ Lên nhạc</button>
+    </section>
+
+    <!-- ============ TRANG NHẠC: VIDEO CỦA HAI ĐỨA ============ -->
+    <section class="scene" id="scene-music" data-scene="music" aria-hidden="true">
+      <h2 class="music-title">Bài hát của chúng mình</h2>
+      <p class="music-sub">♫ 1 năm bên nhau ♫</p>
+      <div class="music-frame">
+        <span class="tape"></span>
+        <video id="loveVideo" src="videos/our-song.mp4" poster="videos/our-song-poster.jpg" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="music-notes" aria-hidden="true"><i>♪</i><i>♫</i><i>♬</i><i>♪</i><i>♫</i><i>♬</i></div>
+      <button class="nav-heart" type="button" data-next="final" aria-label="Quay lại trang cây">
+        <svg viewBox="0 0 100 90" aria-hidden="true"><use href="#heart" fill="url(#gHeart)" /></svg>
+      </button>
     </section>
 
     <!-- ============ TRANG 6: CHÚNG TA VÀO MÙA ĐÔNG ============ -->
@@ -598,7 +615,6 @@
 
   <script src="winter.js"></script>
   <script src="script.js"></script>
-  <script src="tet.js"></script>
   <script src="love.js"></script>
 </body>
 
