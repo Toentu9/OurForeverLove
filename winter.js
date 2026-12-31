@@ -6,11 +6,11 @@ window.Winter = (() => {
 
   /* ✏️ 6 LỜI ƯỚC TRÊN BẦU TRỜI – sửa chữ ở đây (x, y là vị trí ngôi sao, tính theo %) */
   const WISHES = [
-    { x: 16, y: 30, title: 'Ước mơ 1', text: 'Mùa đông nào cũng được nắm tay em đi dạo.', image: '01.jpg' },
-    { x: 38, y: 19, title: 'Ước mơ 2', text: 'Hai đứa cùng nhau đi Đà Lạt, sáng sớm uống cacao nóng.', image: '02.jpg' },
-    { x: 68, y: 25, title: 'Ước mơ 3', text: 'Mỗi lần giận nhau, không ai để người kia đi ngủ khi còn buồn.', image: '03.jpg' },
-    { x: 83, y: 46, title: 'Ước mơ 4', text: 'Cùng cố gắng học và làm, để sau này đều tự hào về nhau.', image: '04.jpg' },
-    { x: 27, y: 54, title: 'Ước mơ 5', text: 'Một ngày được ngắm cực quang thật, cạnh em.', image: '05.jpg' },
+    { x: 16, y: 30, title: 'Ước mơ 1', text: 'Mùa đông nào cũng được nắm tay em đi dạo.' },
+    { x: 38, y: 19, title: 'Ước mơ 2', text: 'Hai đứa cùng nhau đi Đà Lạt, sáng sớm uống cacao nóng.' },
+    { x: 68, y: 25, title: 'Ước mơ 3', text: 'Mỗi lần giận nhau, không ai để người kia đi ngủ khi còn buồn.' },
+    { x: 83, y: 46, title: 'Ước mơ 4', text: 'Cùng cố gắng học và làm, để sau này đều tự hào về nhau.' },
+    { x: 27, y: 54, title: 'Ước mơ 5', text: 'Một ngày được ngắm cực quang thật, cạnh em.' },
   ];
 
   /* ✏️ LỜI NHẮN BAY LÊN TỪ HỘP QUÀ – mỗi ảnh lấy lần lượt một câu */
