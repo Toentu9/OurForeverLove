@@ -275,34 +275,42 @@ window.Winter = (() => {
     (W, H) => { snowC = makeSnow(W, H, Math.round(W / 14)); },
     (g, t, W, H) => drawSnow(g, snowC, snowBlue, t, W, H));
 
-  function launch() {
-    if (document.hidden || zoom.classList.contains('show')) return;
+  /* Ảnh bay lên theo từng cột, cùng một tốc độ, nên không tấm nào đè lên hình hay chữ của tấm khác */
+  const SPEED = 52;                              // ✏️ px/giây, nhỏ hơn = bay chậm hơn
+  function launch() {                            // trả về số mili-giây chờ tới tấm kế tiếp
+    if (document.hidden || zoom.classList.contains('show')) return 500;
     const i = next++, n = order[i % PHOTO_COUNT], note = NOTES[n - 1];
     const el = document.createElement('button');
     el.type = 'button'; el.className = 'flyer';
     el.innerHTML = `<img src="images/winter/${String(n).padStart(2, '0')}.jpg" alt="Kỷ niệm mùa đông ${n}"><span></span>`;
     el.querySelector('span').textContent = note;
     flyers.appendChild(el);
-    const W = gift.clientWidth, H = gift.clientHeight, w = el.offsetWidth;
-    const lanes = [.14, .72, .38, .9, .04, .58];
-    const x = lanes[i % lanes.length] * (W - w) - (W - w) / 2, r = rand(-9, 9);
-    const a = el.animate([
-      { transform: `translate(-50%, 0) scale(.15) rotate(0deg)`, opacity: 0 },
-      { transform: `translate(calc(-50% + ${x * .8}px), ${-H * .22}px) scale(1) rotate(${r}deg)`, opacity: 1, offset: .25 },
-      { transform: `translate(calc(-50% + ${x}px), ${-H * .66}px) scale(1) rotate(${-r}deg)`, opacity: 0 },
-    ], { duration: 9500, easing: 'linear' });
+    const W = gift.clientWidth, w = el.offsetWidth;
+    const h = w * 4 / 3 + 56;                    // ảnh 3:4 + tối đa 2 dòng chữ
+    const cols = Math.max(2, Math.min(5, Math.floor(W / (w + 24))));
+    const col = i % cols;
+    const x = (col + .5) * W / cols - W / 2, r = rand(-3, 3);
+    const start = flyers.clientHeight - parseFloat(getComputedStyle(el).bottom);   // đáy tấm ảnh lúc xuất phát
+    const travel = Math.max(90, start - Math.max(h, el.offsetHeight) - 6);
+    const at = (k, scale, opacity, offset) => ({
+      transform: `translate(calc(-50% + ${x * Math.min(1, scale)}px), ${-travel * k}px) scale(${scale}) rotate(${r * scale}deg)`, opacity, offset,
+    });
+    const a = el.animate([at(0, .15, 0, 0), at(.18, 1, 1, .18), at(.84, 1, 1, .84), at(1, 1, 0, 1)],
+      { duration: travel / SPEED * 1000, easing: 'linear', fill: 'forwards' });
     a.onfinish = () => el.remove();
     el.addEventListener('click', () => {
       $('#zoomImg').src = el.querySelector('img').src; $('#zoomNote').textContent = note;
       zoom.classList.add('show'); flyers.getAnimations({ subtree: true }).forEach((m) => m.pause());
     });
+    return (h + 16) / SPEED / cols * 1000;
   }
+  const tick = () => { timer = setTimeout(tick, launch()); };
   zoom.addEventListener('click', () => { zoom.classList.remove('show'); flyers.getAnimations({ subtree: true }).forEach((m) => m.play()); });
 
   box.addEventListener('click', () => {
     if (gift.classList.contains('open')) return;
     gift.classList.add('open');
-    setTimeout(() => { if (!gift.classList.contains('open')) return; launch(); timer = setInterval(launch, 1700); }, 450);
+    setTimeout(() => { if (gift.classList.contains('open')) tick(); }, 700);
   });
 
   const winterFx = touchFx($('#scene-winter')), giftFx = touchFx(gift);
@@ -424,7 +432,7 @@ window.Winter = (() => {
     },
     gift: {
       enter() { giftPainter.start(); giftFx.start(); },
-      leave() { giftPainter.stop(); giftFx.stop(); clearInterval(timer); next = 0; flyers.textContent = ''; zoom.classList.remove('show'); gift.classList.remove('open'); },
+      leave() { giftPainter.stop(); giftFx.stop(); clearTimeout(timer); next = 0; flyers.textContent = ''; zoom.classList.remove('show'); gift.classList.remove('open'); },
     },
   };
 })();
