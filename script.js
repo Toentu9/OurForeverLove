@@ -1385,6 +1385,7 @@
     tree:    $('#scene-tree'),
     letter:  $('#scene-letter'),
     final:   $('#scene-final'),
+    music:   $('#scene-music'),
     winter:  $('#scene-winter'),
     aurora:  $('#scene-aurora'),
     gift:    $('#scene-gift'),
@@ -1419,6 +1420,10 @@
     final: {
       enter() { fx.setMode('off'); finale.start(); },
       leave() { finale.stop(); },
+    },
+    music: {
+      enter() { fx.setMode('calm'); $('.nav-heart', scenes.music).classList.add('show'); },
+      leave() { $('#loveVideo').pause(); $('.nav-heart', scenes.music).classList.remove('show'); },
     },
     winter: {
       enter() { fx.setMode('off'); window.Winter.winter.enter(); },
@@ -1482,6 +1487,13 @@
     });
   });
 
+  $('#musicBtn').addEventListener('click', () => {
+    if (busy) return;
+    const v = $('#loveVideo');
+    v.currentTime = 0;
+    v.play().catch(() => {});       // phát ngay trong lúc bấm để điện thoại cho phép có tiếng
+    go('music');
+  });
   $('#giftReplay').addEventListener('click', () => go('welcome'));
 
   /* khởi động */
