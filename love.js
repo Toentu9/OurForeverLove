@@ -82,6 +82,8 @@
   add('scene-time', corner('l') + corner('r') + bouquet('l') + bouquet('r') + sparks(SPOTS, PINK));
   add('scene-tree', corner('l') + corner('r') + bouquet('l') + bouquet('r') + tufts([[9, 1], [19, .72], [81, .8], [91, 1.05]]) + sparks(SPOTS.slice(0, 7), PINK));
   add('scene-letter', corner('l') + corner('r') + bouquet('l') + bouquet('r') + sparks(SPOTS.slice(0, 6), PINK));
+  add('scene-music', corner('l') + corner('r') + bouquet('l') + bouquet('r') + sparks(SPOTS, PINK) +
+    '<div class="music-notes">' + '<i>♪</i><i>♫</i><i>♬</i>'.repeat(2) + '</div>');
   add('scene-final', tufts([[8, .9], [17, .6], [83, .65], [92, .95]]) +
     sparks([[10, 9, 9], [87, 7, 11], [23, 22, 7], [78, 19, 8], [6, 36, 8], [94, 33, 7], [14, 55, 10], [88, 58, 9], [32, 6, 6], [68, 4, 7], [5, 70, 7], [95, 74, 8]],
       ['#ffd3e4', '#ff9dbd', '#fff']));
