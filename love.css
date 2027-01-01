@@ -98,3 +98,40 @@
   position: absolute; top: 14px; right: 14px; width: 42px; height: 42px; border: 0; border-radius: 50%;
   background: #fff; color: #b8416c; font-size: 24px; line-height: 1; cursor: pointer;
 }
+
+/* ---------- 5) Nút "Lên nhạc" + trang video ---------- */
+.music-btn {
+  font-size: 17px; font-weight: 700; padding: 12px 30px; color: #fff; white-space: nowrap;
+  background: linear-gradient(180deg, #ff9abc, #ff6f9f); border-color: #ffd3e4;
+  box-shadow: 0 0 18px rgba(255, 111, 159, .75);
+}
+.music-btn:hover { background: linear-gradient(180deg, #ffadc9, #ff7fab); }
+#scene-music { isolation: isolate; display: flex; flex-direction: column; align-items: center; padding: max(18px, 3vh) 16px 0; text-align: center; }
+.music-title { margin: 0; white-space: nowrap; font: 700 clamp(24px, min(7.6vw, 5vh), 46px)/1.25 "Dancing Script", cursive; color: #b8416c; }
+.music-sub { margin: 4px 0 clamp(14px, 2.4vh, 24px); font-size: 13px; letter-spacing: .2em; color: #cf7a9b; }
+.music-frame {
+  position: relative; padding: 8px; background: #fff; border-radius: 22px;
+  box-shadow: 0 0 0 2px #ffd0e0, 0 0 34px rgba(255, 111, 159, .45);
+}
+.music-frame video {
+  display: block; width: min(calc(100vw - 64px), calc((100vh - 290px) * .5625)); aspect-ratio: 9 / 16;
+  width: min(calc(100vw - 64px), calc((100dvh - 290px) * .5625));
+  border-radius: 15px; background: #ffe6ee;
+}
+.music-notes { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.music-notes i { position: absolute; bottom: -40px; font-style: normal; font-size: 26px; color: #ff6f9f; animation: noteUp 8s linear infinite; }
+.music-notes i:nth-child(1) { left: 8%; }
+.music-notes i:nth-child(2) { left: 18%; animation-delay: -3s; font-size: 34px; }
+.music-notes i:nth-child(3) { left: 28%; animation-delay: -6s; }
+.music-notes i:nth-child(4) { left: 72%; animation-delay: -1.5s; font-size: 32px; }
+.music-notes i:nth-child(5) { left: 82%; animation-delay: -4.5s; }
+.music-notes i:nth-child(6) { left: 92%; animation-delay: -7s; }
+@keyframes noteUp { 0% { transform: translateY(0) rotate(-12deg); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-105vh) rotate(18deg); opacity: 0; } }
+#scene-music.is-active .nav-heart { opacity: 1; transform: translateX(-50%) scale(1); pointer-events: auto; }   /* tim quay lại */
+@media (max-height: 460px) and (orientation: landscape) {      /* xoay ngang: nhường chỗ cho video */
+  #scene-music { padding-top: 8px; }
+  .music-title { font-size: 24px; }
+  .music-sub { display: none; }
+  .music-frame { margin-top: 4px; padding: 4px; }
+  .music-frame video { width: calc((100vh - 118px) * .5625); width: calc((100dvh - 118px) * .5625); }
+}
